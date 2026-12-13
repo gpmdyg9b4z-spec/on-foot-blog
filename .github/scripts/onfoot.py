@@ -62,6 +62,53 @@ def finalise_post(slug: str, page: str, description: str) -> str:
     return page
 
 
+PHOTOGRAPHER = "Sergio Amiti"
+GETTY_LICENCE = "https://www.gettyimages.com/eula"   # Getty's content licence agreement
+_FIGURE = re.compile(r'<figure class="photo[^"]*"[^>]*>(.*?)</figure>', re.S)
+_LICENCE_BLOCK = re.compile(r'<script type="application/ld\+json" id="photo-licences">.*?</script>\n?', re.S)
+
+
+def photo_objects(slug: str, page: str, year: str) -> list:
+    """schema.org ImageObjects for a post's photos, so Google Images can show them as
+    licensable. A photo linked to Getty gets licence fields pointing at its Getty page;
+    one without a link gets creator and copyright only."""
+    objs = []
+    for fig in _FIGURE.finditer(page):
+        body = fig.group(1)
+        src = re.search(r'<img [^>]*?src="([^"]+)"', body)
+        if not src:
+            continue
+        path = src.group(1)
+        url = f"{SITE_URL}/{path[3:]}" if path.startswith("../") else (
+            path if path.startswith("http") else f"{SITE_URL}/_posts/{path}")
+        obj = {"@type": "ImageObject", "contentUrl": html.unescape(url),
+               "creator": {"@type": "Person", "name": PHOTOGRAPHER},
+               "copyrightNotice": f"© {year} {PHOTOGRAPHER}"}
+        getty = re.search(r'<a class="photo-licence" href="(https://www\.gettyimages\.[a-z.]+/[^"]+)"', body)
+        if getty:
+            credit = re.search(r'<span class="photo-credit">([^<]+)</span>', body)
+            obj.update({"license": GETTY_LICENCE,
+                        "acquireLicensePage": html.unescape(getty.group(1)),
+                        "creditText": html.unescape(credit.group(1)).strip() if credit
+                        else f"{PHOTOGRAPHER} / Getty Images"})
+        objs.append(obj)
+    return objs
+
+
+def set_photo_licences(slug: str, page: str, year: str):
+    """Write (or refresh) the post's photo-licences JSON-LD block just before </head>.
+    Returns (page, number of photos, number with licence fields)."""
+    import json
+    objs = photo_objects(slug, page, year)
+    page = _LICENCE_BLOCK.sub("", page)
+    if objs:
+        data = {"@context": "https://schema.org", "@graph": objs}
+        text = json.dumps(data, ensure_ascii=False, indent=1).replace("</", "<\\/")
+        block = f'<script type="application/ld+json" id="photo-licences">\n{text}\n</script>\n'
+        page = page.replace("</head>", block + "</head>", 1)
+    return page, len(objs), sum("acquireLicensePage" in o for o in objs)
+
+
 def strip_fences(text: str) -> str:
     text = text.strip()
     if text.startswith("```"):

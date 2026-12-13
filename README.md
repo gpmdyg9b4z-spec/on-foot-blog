@@ -110,6 +110,8 @@ Use `class="photo wide"` to let an image run wider than the text column.
 
 Put the credit before the link: `<span class="photo-credit">Sergio Amiti / Getty Images</span>`. Add `og:image` (the lead photo) to the post's `<head>` so shared links show it.
 
+The build also writes a `photo-licences` JSON-LD block (schema.org `ImageObject`) into each post's `<head>`, so Google Images can label the photos as licensable. A photo with a `photo-licence` link gets `license`, `acquireLicensePage` (its Getty page), `creditText`, `creator` and `copyrightNotice`; one without gets creator and copyright only. Don't edit the block by hand: add the Getty link to the figure and rebuild. To check a page, paste its URL into Google's Rich Results Test (https://search.google.com/test/rich-results) and look for "Image metadata".
+
 The homepage card shows the post's first photo. If `images/<slug>/card.jpg` exists (960×640), it is used instead, which keeps the homepage light. Photos and card thumbnails ignore right-click, drag and long-press, which deters casual saving but cannot prevent screenshots.
 
 ## Notes tips

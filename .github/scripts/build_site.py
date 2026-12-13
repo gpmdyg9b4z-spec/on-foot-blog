@@ -22,7 +22,7 @@ from collections import Counter
 
 sys.path.insert(0, os.path.dirname(__file__))
 from onfoot import (PLACE_GROUPS, PLACES, SERIES, SITE_URL, THEMES,  # noqa: E402
-                    finalise_post, label, read_walk_meta)
+                    finalise_post, label, read_walk_meta, set_photo_licences)
 
 TEMPLATE = ".github/templates/index.html"
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
@@ -251,10 +251,14 @@ def main():
     if write_if_changed("index.html", index):
         changed.append("index.html")
 
+    licensed = photos = 0
     for i, w in enumerate(walks):
         path = f"_posts/{w['slug']}.html"
         page = open(path, encoding="utf-8").read()
         page = finalise_post(w["slug"], page, w.get("excerpt", ""))
+        page, n_photos, n_licensed = set_photo_licences(w["slug"], page, w["date"][:4])
+        photos += n_photos
+        licensed += n_licensed
         block = walk_links_html(i, walks)
         page, n = re.subn(r"<!-- walk-links:.*?<!-- /walk-links -->\n?", lambda m: block, page, count=1, flags=re.S)
         if not n:
@@ -270,6 +274,7 @@ def main():
 
 
     print(f"{len(walks)} walks; {len(changed)} files updated.")
+    print(f"Image licence markup: {photos} photos, {licensed} with Getty licence fields.")
     for c in changed:
         print("  updated", c)
     for w_ in warnings:

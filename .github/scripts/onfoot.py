@@ -147,6 +147,15 @@ THEMES = {
     "food": "Food & drink",
 }
 
+# What a post is. A post with no "kind" in its walk-meta block is a walk.
+KINDS = {
+    "walk": "Walks",
+    "place": "Places",
+    "event": "Events",
+    "essay": "Photo essays",
+}
+DEFAULT_KIND = "walk"
+
 SERIES = {
     "open-house": "Open House",
     "lfa": "London Festival of Architecture",

@@ -21,7 +21,7 @@ import sys
 from collections import Counter
 
 sys.path.insert(0, os.path.dirname(__file__))
-from onfoot import (PLACE_GROUPS, PLACES, SERIES, SITE_URL, THEMES,  # noqa: E402
+from onfoot import (DEFAULT_KIND, KINDS, PLACE_GROUPS, PLACES, SERIES, SITE_URL, THEMES,  # noqa: E402
                     finalise_post, label, read_walk_meta, set_photo_licences)
 
 TEMPLATE = ".github/templates/index.html"
@@ -54,6 +54,7 @@ def load_walks():
                     "subtitle": html.unescape(re.sub(r"<[^>]+>", "", sub.group(1))).strip() if sub else "",
                     "excerpt": "", "search": ""}
         meta["slug"] = slug
+        meta["kind"] = meta.get("kind") or DEFAULT_KIND
         meta["lead_photo"] = lead_photo(slug, page)
         photos, linked = page.count('<figure class="photo'), page.count('class="photo-licence"')
         if photos > linked:
@@ -89,7 +90,7 @@ def card_html(w):
     thumb = (f'\n        <img class="post-thumb" src="{photo[0]}" alt="" loading="lazy" width="480" height="320">'
              if photo else "")
     cls = "post-card has-photo" if photo else "post-card"
-    return f'''      <a class="{cls}" href="_posts/{w["slug"]}.html" data-place="{e(w.get("place"))}" data-themes="{e(" ".join(w.get("themes", [])))}" data-series="{e(" ".join(w.get("series", [])))}" data-search="{e(w.get("search", "").lower())}">
+    return f'''      <a class="{cls}" href="_posts/{w["slug"]}.html" data-kind="{e(w["kind"])}" data-place="{e(w.get("place"))}" data-themes="{e(" ".join(w.get("themes", [])))}" data-series="{e(" ".join(w.get("series", [])))}" data-search="{e(w.get("search", "").lower())}">
         <div class="post-date"><span class="date-day">{day}</span><span class="date-monthyear">{monthyear}</span></div>{thumb}
         <div class="post-body">
           <div class="post-location-label">{e(w.get("location_label"))}</div>
@@ -108,9 +109,15 @@ def button(filter_, value, text, n, active=False):
 
 def filters_html(walks):
     total = len(walks)
+    kinds = Counter(w["kind"] for w in walks)
+    out = ['      <div class="sidebar-section">', '        <span class="sidebar-label">Kind</span>',
+           '        <div class="filter-buttons">', button("kind", "", "Everything", total, True)]
+    out += [button("kind", k, label(KINDS, k), kinds[k])
+            for k in list(KINDS) + sorted(set(kinds) - set(KINDS)) if kinds[k]]
+    out += ["        </div>", "      </div>"]
     places = Counter(w.get("place", "") for w in walks)
     groups = Counter(p.split("/")[0] for p in places.elements() if p)
-    out = ['      <div class="sidebar-section">', '        <span class="sidebar-label">Where</span>',
+    out += ['      <div class="sidebar-section">', '        <span class="sidebar-label">Where</span>',
            '        <div class="filter-buttons">', button("place", "", "Everywhere", total, True)]
     for g in list(PLACE_GROUPS) + sorted(set(groups) - set(PLACE_GROUPS)):
         if not groups[g]:

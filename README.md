@@ -12,6 +12,7 @@ Every post carries a small data block in its `<head>` that drives its homepage c
 <script type="application/json" id="walk-meta">
 {
  "date": "2026-08-01",
+ "kind": "walk",
  "place": "uk/sussex",
  "location_label": "Hastings Old Town · East Sussex",
  "title_html": "Nets, Tar &amp; the <em>Ghost of Dunkirk</em>",
@@ -24,6 +25,7 @@ Every post carries a small data block in its `<head>` that drives its homepage c
 </script>
 ```
 
+- `kind`: `walk` (the default when the field is missing), `place`, `event` or `essay` (photo essay). Drives the Kind filter on the homepage.
 - `place`: `london/central`, `london/n`, `london/nw`, `london/e`, `london/se`, `london/sw`, `london/w`, `uk/<county>` or `abroad/<country>`.
 - `themes` (1–3): `architecture`, `regeneration`, `industry`, `water`, `nature`, `faith`, `migration`, `war`, `ancient`, `medieval`, `science`, `arts`, `empire`, `activism`, `food`.
 - `series`: `open-house`, `lfa`, `open-city`, `free-tours`, or empty.

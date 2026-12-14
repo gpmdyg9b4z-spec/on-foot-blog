@@ -7,4 +7,5 @@ This blog is one of several linked projects; Getty Images sales come first. Cros
 - British English, direct tone.
 - Never name guides, volunteers or members of the public.
 - Every photo should link to its Getty Images page. A photo without one is a submission to chase.
+- The lead picture is the shoot's cover pick, a frame Sergio rated with a star and labelled purple in Lightroom (his Flickr album cover), and it shows the post's main subject.
 - Run `python3 .github/scripts/build_site.py` after changing posts, and check that it reports no unexpected changes.

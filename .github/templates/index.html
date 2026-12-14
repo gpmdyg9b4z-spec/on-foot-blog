@@ -147,7 +147,7 @@
 
 <script>
   const cards = Array.from(document.querySelectorAll('.post-card'));
-  const active = { place: '', theme: '', series: '' };
+  const active = { kind: '', place: '', theme: '', series: '' };
   const searchInput = document.getElementById('search-input');
   const clearBtn = document.getElementById('clear-filters');
   const total = cards.length;
@@ -158,6 +158,7 @@
   function matches(card, except) {
     const q = searchInput.value.toLowerCase().trim();
     const d = card.dataset;
+    if (except !== 'kind' && active.kind && d.kind !== active.kind) return false;
     if (except !== 'place' && !placeMatches(d.place, active.place)) return false;
     if (except !== 'theme' && active.theme && !d.themes.split(' ').includes(active.theme)) return false;
     if (except !== 'series' && active.series && !d.series.split(' ').includes(active.series)) return false;
@@ -171,6 +172,7 @@
     document.querySelectorAll('.filter-btn[data-filter]').forEach(btn => {
       const f = btn.dataset.filter, v = btn.dataset.value;
       const n = cards.filter(c => matches(c, f) && (f === 'place' ? placeMatches(c.dataset.place, v)
+                 : f === 'kind' ? !v || c.dataset.kind === v
                  : !v || c.dataset[f === 'theme' ? 'themes' : 'series'].split(' ').includes(v))).length;
       btn.querySelector('.n').textContent = n;
       btn.classList.toggle('empty', n === 0 && !btn.classList.contains('active'));
@@ -178,7 +180,7 @@
     document.getElementById('results-count').textContent =
       visible === total ? `${total} walks` : `${visible} of ${total} walks`;
     document.getElementById('no-results').hidden = visible > 0;
-    clearBtn.hidden = !(active.place || active.theme || active.series || searchInput.value.trim());
+    clearBtn.hidden = !(active.kind || active.place || active.theme || active.series || searchInput.value.trim());
   }
   function select(filter, value) {
     active[filter] = value;
@@ -191,7 +193,7 @@
   searchInput.addEventListener('input', update);
   clearBtn.addEventListener('click', () => {
     searchInput.value = '';
-    ['place', 'theme', 'series'].forEach(f => select(f, ''));
+    ['kind', 'place', 'theme', 'series'].forEach(f => select(f, ''));
   });
   // filters start collapsed on phones
   if (window.matchMedia('(max-width: 720px)').matches) document.getElementById('filters').open = false;

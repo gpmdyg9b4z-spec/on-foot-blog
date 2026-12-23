@@ -21,7 +21,7 @@ from datetime import date
 import anthropic
 
 sys.path.insert(0, os.path.dirname(__file__))
-from onfoot import MODEL, PLACES, SERIES, THEMES, finalise_post, strip_fences, walk_meta_block  # noqa: E402
+from onfoot import KINDS, MODEL, PLACES, SERIES, THEMES, finalise_post, strip_fences, walk_meta_block  # noqa: E402
 
 NOTES_PATH = os.environ["NOTES_PATH"]
 SLUG = os.environ["SLUG"]
@@ -101,6 +101,7 @@ if not post_html.lstrip().lower().startswith("<!doctype html"):
 
 place_list = "\n".join(f"  {k} = {v}" for k, v in PLACES.items())
 theme_list = "\n".join(f"  {k} = {v}" for k, v in THEMES.items())
+kind_list = "\n".join(f"  {k} = {v}" for k, v in KINDS.items())
 series_list = "\n".join(f"  {k} = {v}" for k, v in SERIES.items())
 
 JSON_SYSTEM = f"""You extract structured metadata from walking tour notes for a London-based editorial photographer who shoots Getty Images editorial stock on the same walks, and who publishes the walks on a blog.
@@ -139,6 +140,7 @@ Return ONLY a valid JSON object (no fences, no commentary) with exactly this sch
   }},
   "walk_meta": {{
     "date": "YYYY-MM-DD — same as above; if not stated, null",
+    "kind": "a kind code from the list below; use self-guided only if the notes say the walk followed a published route, app or itinerary with no guide",
     "place": "a place code from the list below; if none fits, 'london/<area>', 'uk/<county>' or 'abroad/<country>' in lowercase",
     "location_label": "string — e.g. 'SE London · Sydenham Hill Wood, SE26' or 'Sirmione · Lake Garda, Lombardy, Italy'",
     "themes": ["1–3 theme codes from the list below — only the ones the walk is really about"],
@@ -148,6 +150,9 @@ Return ONLY a valid JSON object (no fences, no commentary) with exactly this sch
     "search": "string — lowercase space-separated keywords: places, streets, postcodes, historical figures, organisations; no guide or private names"
   }}
 }}
+
+Kind codes:
+{kind_list}
 
 Place codes:
 {place_list}

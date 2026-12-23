@@ -147,9 +147,11 @@ THEMES = {
     "food": "Food & drink",
 }
 
-# What a post is. A post with no "kind" in its walk-meta block is a walk.
+# What a post is. A post with no "kind" in its walk-meta block is a guided walk.
+# "self-guided" is a walk done from a published route, app or itinerary with no guide.
 KINDS = {
-    "walk": "Walks",
+    "walk": "Guided walks",
+    "self-guided": "Self-guided walks",
     "place": "Places",
     "event": "Events",
     "essay": "Photo essays",

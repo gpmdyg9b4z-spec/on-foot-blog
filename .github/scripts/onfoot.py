@@ -14,7 +14,7 @@ def nav_html(slug: str) -> str:
     """Standard top bar for a post: back to index and About."""
     return ('<nav class="home-nav"><a class="home-link" href="../index.html">On Foot</a>'
             '<span class="home-title">Walking Tour Notes</span><span class="home-links">'
-            '<a href="../about.html">About</a></span></nav>')
+            '<a href="../seen-in.html">Seen in</a><a href="../about.html">About</a></span></nav>')
 
 
 def trim_description(text: str, limit: int = 170) -> str:

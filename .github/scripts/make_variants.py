@@ -92,6 +92,17 @@ def main():
         new = IMG.sub(fix, page)
         if new != page:
             post.write_text(new, encoding='utf-8'); changed += 1
+    # pictures on seen-in.html (their <img> tags are written by build_site.py)
+    for src in sorted((ROOT / 'images/seen-in').glob('*.jpg')):
+        if src.stem.endswith(f'-{SMALL}'):
+            continue
+        if max(dims(src)) > MAX:
+            resize(src, src, MAX, QUALITY)
+            shrunk += 1
+        small = src.with_name(f'{src.stem}-{SMALL}.jpg')
+        if not small.exists():
+            resize(src, small, SMALL, 72)
+            made += 1
     # copies from the old three-size scheme that nothing uses any more
     stale = [p for p in (ROOT / 'images').glob(f'*/*-{MAX}.jpg')]
     for p in stale:

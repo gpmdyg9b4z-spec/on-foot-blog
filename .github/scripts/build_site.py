@@ -89,7 +89,8 @@ def fmt_date(iso):
 
 def card_html(w):
     day, monthyear = fmt_date(w["date"])
-    tags = "".join(f'<span class="tag">{e(label(THEMES, t))}</span>' for t in w.get("themes", []))
+    tags = '<span class="tag tag-kind">Self-guided</span>' if w["kind"] == "self-guided" else ""
+    tags += "".join(f'<span class="tag">{e(label(THEMES, t))}</span>' for t in w.get("themes", []))
     photo = w.get("lead_photo")
     thumb = (f'\n        <img class="post-thumb" src="{photo[0]}" alt="" loading="lazy" width="480" height="320">'
              if photo else "")

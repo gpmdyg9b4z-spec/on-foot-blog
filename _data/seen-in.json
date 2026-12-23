@@ -1,0 +1,214 @@
+{
+ "_about": "Uses shown on seen-in.html, in page order. To add one, see 'Seen in' in README.md.",
+ "uses": [
+  {
+   "image": "images/seen-in/niseko-birch-mount-yotei.jpg",
+   "alt": "A bare tree on a snowy ski slope with Mount Yotei behind",
+   "title": "Birch and Mount Yotei, Niseko, Japan",
+   "outlet": "National Geographic",
+   "date": "2023-12-19",
+   "date_is": "published",
+   "topic": "What experiential travel means and why it is growing",
+   "getty_id": "1130619612",
+   "article": "https://www.nationalgeographic.com/travel/article/is-experiential-travel-the-next-big-trend"
+  },
+  {
+   "image": "images/seen-in/orca-mount-baker.jpg",
+   "alt": "An orca at the surface with snow-covered Mount Baker behind",
+   "title": "Southern resident orca and Mount Baker",
+   "outlet": "CNN",
+   "date": "2026-11-05",
+   "date_is": "published",
+   "topic": "Listening buoys that warn ships about endangered orcas",
+   "getty_id": "1136897191",
+   "article": "https://edition.cnn.com/science/southern-resident-killer-whales-ai-buoy-c2e-spc"
+  },
+  {
+   "image": "images/seen-in/cape-sounion-temple.jpg",
+   "alt": "The columns of the Temple of Poseidon lit orange by the setting sun",
+   "title": "Temple of Poseidon, Cape Sounion, Greece",
+   "outlet": "The Guardian",
+   "date": "2021-11-07",
+   "date_is": "published",
+   "topic": "Review of a travel book about Greece",
+   "getty_id": "113204248",
+   "article": "https://www.theguardian.com/books/2021/nov/07/a-thing-of-beauty-by-peter-fiennes-review-elegant-greek-travelogue"
+  },
+  {
+   "image": "images/seen-in/hampstead-heath-skyline.jpg",
+   "alt": "The London skyline beyond trees, framed by a dark branch",
+   "title": "London from Hampstead Heath",
+   "outlet": "Financial Times",
+   "date": "2021-12-05",
+   "date_is": "seen",
+   "topic": "Cycling the hills of north London",
+   "getty_id": "1184481977",
+   "article": ""
+  },
+  {
+   "image": "images/seen-in/machu-picchu.jpg",
+   "alt": "The ruins of Machu Picchu with Huayna Picchu mountain behind and low cloud",
+   "title": "Machu Picchu in the morning, Peru",
+   "outlet": "Bloomberg",
+   "date": "2023-02-18",
+   "date_is": "seen",
+   "topic": "Visiting Machu Picchu as it reopened",
+   "getty_id": "1128315663",
+   "article": ""
+  },
+  {
+   "image": "images/seen-in/princelet-street.jpg",
+   "alt": "A brick Georgian house with a wooden door and a faded shop sign above the ground floor",
+   "title": "22 Princelet Street, Spitalfields, London",
+   "outlet": "House & Garden",
+   "date": "2026-09-22",
+   "date_is": "seen",
+   "topic": "Staff choices of favourite London streets",
+   "getty_id": "2235810678",
+   "article": ""
+  },
+  {
+   "image": "images/seen-in/red-colobus.jpg",
+   "alt": "An orange and grey monkey sitting on a branch and holding a green leaf",
+   "title": "Red colobus monkey, Bijilo Park, the Gambia",
+   "outlet": "Britannica Kids",
+   "date": "2026-12-16",
+   "date_is": "seen",
+   "topic": "Red colobus monkeys",
+   "getty_id": "1465450748",
+   "article": ""
+  },
+  {
+   "image": "images/seen-in/bo-kaap-houses.jpg",
+   "alt": "A row of houses painted yellow, pink, green and orange",
+   "title": "Bo-Kaap, Cape Town, South Africa",
+   "outlet": "Condé Nast Traveler",
+   "date": "2023-12-14",
+   "date_is": "seen",
+   "topic": "Places to see in South Africa",
+   "getty_id": "160015730",
+   "article": ""
+  },
+  {
+   "image": "images/seen-in/princeton-dawn.jpg",
+   "alt": "The dark outline of a Gothic tower against a blue and pink dawn sky",
+   "title": "East Pyne Hall, Princeton, at dawn",
+   "outlet": "The Atlantic",
+   "date": "2026-05-12",
+   "date_is": "published",
+   "topic": "AI, cheating and exams at Princeton",
+   "getty_id": "1431591625",
+   "article": ""
+  },
+  {
+   "image": "images/seen-in/philadelphia-cheesesteak.jpg",
+   "alt": "A half-eaten cheesesteak sandwich on white paper",
+   "title": "Philadelphia cheesesteak",
+   "outlet": "National Geographic",
+   "date": "2024-10-10",
+   "date_is": "published",
+   "topic": "The history of the Philly cheesesteak",
+   "getty_id": "1439464877",
+   "article": "https://www.nationalgeographic.com/travel/article/story-behind-the-philly-cheesesteak"
+  },
+  {
+   "image": "images/seen-in/vauxhall-bridge.jpg",
+   "alt": "The red and yellow arches of Vauxhall Bridge with the MI6 building behind",
+   "title": "Vauxhall Bridge and the MI6 building, London",
+   "outlet": "The Telegraph",
+   "date": "2026-11-04",
+   "date_is": "seen",
+   "topic": "The condition of London’s bridges",
+   "getty_id": "2259355798",
+   "article": ""
+  },
+  {
+   "image": "images/seen-in/samarkand-plov.jpg",
+   "alt": "A large plate of plov with meat, carrots and quail eggs on a laid table",
+   "title": "Samarkand-style plov, Uzbekistan",
+   "outlet": "Smithsonian Magazine",
+   "date": "2023-12-20",
+   "date_is": "published",
+   "topic": "The place of plov in Uzbek life",
+   "getty_id": "1181687721",
+   "article": ""
+  },
+  {
+   "image": "images/seen-in/cartagena-cloister.jpg",
+   "alt": "Sun falling through the stone arches of a cloister with palms beyond",
+   "title": "Monastery colonnade, Cartagena, Colombia",
+   "outlet": "Architectural Digest",
+   "date": "2025-02-20",
+   "date_is": "seen",
+   "topic": "A hotel in a former convent",
+   "getty_id": "1202094047",
+   "article": ""
+  },
+  {
+   "image": "images/seen-in/east-river-greenway.jpg",
+   "alt": "A line of lit street lamps along a riverside path at sunrise",
+   "title": "East River greenway at sunrise, New York",
+   "outlet": "Financial Times",
+   "date": "2023-04-17",
+   "date_is": "seen",
+   "topic": "Where to run in New York",
+   "getty_id": "1165596490",
+   "article": ""
+  },
+  {
+   "image": "images/seen-in/pie-mash-jellied-eels.jpg",
+   "alt": "A plate of meat pie, mash, green liquor and jellied eels seen from above",
+   "title": "Pie, mash, liquor and jellied eels",
+   "outlet": "BBC Travel",
+   "date": "2023-08-21",
+   "date_is": "seen",
+   "topic": "London’s eel and pie houses",
+   "getty_id": "1160641856",
+   "article": ""
+  },
+  {
+   "image": "images/seen-in/belfast-cromac-street.jpg",
+   "alt": "Cromac Street signs in English and Irish on a stone wall",
+   "title": "Cromac Street sign, Belfast",
+   "outlet": "The Sunday Times",
+   "date": "2025-10-26",
+   "date_is": "seen",
+   "topic": "Dual-language street signs in Belfast",
+   "getty_id": "1401184754",
+   "article": ""
+  },
+  {
+   "image": "images/seen-in/rose-ringed-parakeet.jpg",
+   "alt": "Close view of a green parakeet with a red beak and a black and pink neck ring",
+   "title": "Rose-ringed parakeet, London",
+   "outlet": "The Atlantic",
+   "date": "2021-04-29",
+   "date_is": "seen",
+   "topic": "A picture gallery",
+   "getty_id": "1146097830",
+   "article": ""
+  },
+  {
+   "image": "images/seen-in/barbican-lakeside.jpg",
+   "alt": "A pond with planted brick circles between concrete Barbican terraces",
+   "title": "Lakeside Terrace pond, Barbican, London",
+   "outlet": "Travel + Leisure",
+   "date": "2026-09-23",
+   "date_is": "seen",
+   "topic": "Favourite places in London",
+   "getty_id": "2149579849",
+   "article": ""
+  },
+  {
+   "image": "images/seen-in/tashkent-melons.jpg",
+   "alt": "Yellow and green melons stacked on a stall with a cut watermelon on top",
+   "title": "Melons at Chorsu Bazaar, Tashkent",
+   "outlet": "Lonely Planet",
+   "date": "2024-01-18",
+   "date_is": "seen",
+   "topic": "When to visit Uzbekistan",
+   "getty_id": "1173128086",
+   "article": ""
+  }
+ ]
+}

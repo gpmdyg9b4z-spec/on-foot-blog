@@ -83,6 +83,7 @@ assets/post.css   ← shared post styles; a post's own <style> holds only overri
 images/           ← web-sized photos for posts (see "Photographs" below)
 index.html        ← homepage (generated — edit .github/templates/index.html)
 about.html        ← about page (edit manually)
+seen-in.html      ← published uses (generated — edit _data/seen-in.json)
 .github/
   workflows/
     generate-post.yml   ← the Action
@@ -115,6 +116,29 @@ Put the credit before the link: `<span class="photo-credit">Sergio Amiti / Getty
 The build also writes a `photo-licences` JSON-LD block (schema.org `ImageObject`) into each post's `<head>`, so Google Images can label the photos as licensable. A photo with a `photo-licence` link gets `license`, `acquireLicensePage` (its Getty page), `creditText`, `creator` and `copyrightNotice`; one without gets creator and copyright only. Don't edit the block by hand: add the Getty link to the figure and rebuild. To check a page, paste its URL into Google's Rich Results Test (https://search.google.com/test/rich-results) and look for "Image metadata".
 
 The homepage card shows the post's first photo. If `images/<slug>/card.jpg` exists (960×640), it is used instead, which keeps the homepage light. Photos and card thumbnails ignore right-click, drag and long-press, which deters casual saving but cannot prevent screenshots.
+
+## Seen in
+
+`seen-in.html` shows a selection of places where the photographs have been published. It is **generated** from `_data/seen-in.json`; the layout is in `.github/templates/seen-in.html`. To add a use, put the picture in `images/seen-in/` (any size) and add one entry to `uses`, where it should appear on the page:
+
+```json
+{
+ "image": "images/seen-in/<file>.jpg",
+ "alt": "Describe the picture",
+ "title": "What and where",
+ "outlet": "Publication",
+ "date": "2026-12-23",
+ "date_is": "seen",
+ "topic": "The subject of the article, in our own words",
+ "getty_id": "1234567890",
+ "article": ""
+}
+```
+
+- `date_is` is `published` when the article's own date is known, otherwise `seen` (the day the use was found).
+- `article` is the page address; leave it empty if it is not known or doesn't open.
+- Add a use only when the published page itself credits Sergio Amiti, and use his own picture, never a screenshot, logo or the article's headline or text.
+- The list of outlets at the top of the page is made from the entries.
 
 ## Notes tips
 

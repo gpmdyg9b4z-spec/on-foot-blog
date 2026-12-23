@@ -6,7 +6,8 @@ Each post carries a <script type="application/json" id="walk-meta"> block with i
 date, place, themes, series and card text. From those this script:
   1. writes index.html from .github/templates/index.html (cards, filters, counts);
   2. writes a "More walks" block (previous/next and related walks) at the foot of each post;
-  3. makes sure each post has the shared stylesheet, nav bar and meta tags.
+  3. makes sure each post has the shared stylesheet, nav bar and meta tags;
+  4. writes seen-in.html from _data/seen-in.json and .github/templates/seen-in.html.
 
 Run from the repo root:  python .github/scripts/build_site.py
 It is safe to run repeatedly; it only rewrites files whose content changes.
@@ -21,10 +22,13 @@ import sys
 from collections import Counter
 
 sys.path.insert(0, os.path.dirname(__file__))
-from onfoot import (DEFAULT_KIND, KINDS, PLACE_GROUPS, PLACES, SERIES, SITE_URL, THEMES,  # noqa: E402
+from make_variants import dims  # noqa: E402
+from onfoot import (DEFAULT_KIND, GETTY_LICENCE, KINDS, PHOTOGRAPHER, PLACE_GROUPS, PLACES, SERIES, SITE_URL, THEMES,  # noqa: E402
                     finalise_post, label, read_walk_meta, set_photo_licences)
 
 TEMPLATE = ".github/templates/index.html"
+SEEN_IN = "_data/seen-in.json"
+SEEN_TEMPLATE = ".github/templates/seen-in.html"
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 e = lambda t: html.escape(t or "", quote=True)
 warnings = []
@@ -202,9 +206,10 @@ def plain(html_text):
 
 
 def sitemap_xml(walks):
-    """sitemap.xml: the homepage, the about page and every walk, so search engines find them all."""
+    """sitemap.xml: the homepage, the about and seen-in pages and every walk, so search engines find them all."""
     rows = [f"  <url><loc>{SITE_URL}/</loc><lastmod>{walks[0]['date']}</lastmod></url>" if walks else "",
-            f"  <url><loc>{SITE_URL}/about.html</loc></url>"]
+            f"  <url><loc>{SITE_URL}/about.html</loc></url>",
+            f"  <url><loc>{SITE_URL}/seen-in.html</loc></url>"]
     rows += [f"  <url><loc>{SITE_URL}/_posts/{w['slug']}.html</loc><lastmod>{w['date']}</lastmod></url>"
              for w in walks if w["date"] > "1900"]
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -243,6 +248,50 @@ def feed_xml(walks, limit=20):
 """
 
 
+def seen_in_html():
+    """seen-in.html: selected published uses of the photographs, one entry each in _data/seen-in.json."""
+    uses = json.load(open(SEEN_IN, encoding="utf-8"))["uses"]
+    figs, objs = [], []
+    for u in uses:
+        missing = [k for k in ("image", "alt", "title", "outlet", "date", "date_is", "topic", "getty_id") if not u.get(k)]
+        if missing or u["date_is"] not in ("published", "seen") or not os.path.exists(u["image"]):
+            sys.exit(f"{SEEN_IN}: check the entry {u.get('title') or u.get('image')!r} "
+                     f"(missing: {', '.join(missing) or 'none'}; date_is must be published or seen; the image must exist).")
+        w, h = dims(u["image"])
+        small = u["image"][:-4] + "-800.jpg"
+        srcset = ""
+        if os.path.exists(small):
+            srcset = (f' srcset="{e(small)} {dims(small)[0]}w, {e(u["image"])} {w}w"'
+                      ' sizes="(max-width: 760px) calc(100vw - 3rem), 470px"')
+        day, monthyear = fmt_date(u["date"])
+        when = f'{"Published" if u["date_is"] == "published" else "Seen"} {day} {monthyear}'
+        getty = f"https://www.gettyimages.com/detail/{u['getty_id']}"
+        article = (f'<a href="{e(u["article"])}" rel="noopener">Article<span class="vh"> in {e(u["outlet"])}: {e(u["topic"])}</span></a>'
+                   if u.get("article") else "")
+        figs.append(f"""  <figure>
+    <img src="{e(u["image"])}"{srcset} alt="{e(u["alt"])}" loading="lazy" width="{w}" height="{h}">
+    <figcaption>
+      <span class="outlet">{e(u["outlet"])}</span>
+      <span class="when">{when}</span>
+      <span class="topic">{e(u["topic"])}</span>
+      <span class="picture">{e(u["title"])}. {PHOTOGRAPHER} / Getty Images</span>
+      <span class="links">{article}<a href="{getty}">Licence on Getty Images<span class="vh">: {e(u["title"])}</span></a></span>
+    </figcaption>
+  </figure>""")
+        objs.append({"@type": "ImageObject", "contentUrl": f"{SITE_URL}/{u['image']}",
+                     "creator": {"@type": "Person", "name": PHOTOGRAPHER}, "copyrightNotice": f"© {PHOTOGRAPHER}",
+                     "license": GETTY_LICENCE, "acquireLicensePage": getty,
+                     "creditText": f"{PHOTOGRAPHER} / Getty Images"})
+    outlets = sorted({u["outlet"] for u in uses}, key=lambda o: re.sub(r"^The ", "", o).lower())
+    ld = json.dumps({"@context": "https://schema.org", "@graph": objs}, ensure_ascii=False, indent=1).replace("</", "<\\/")
+    page = open(SEEN_TEMPLATE, encoding="utf-8").read()
+    return (page.replace("{{SITE_URL}}", SITE_URL)
+                .replace("{{OG_IMAGE}}", f"{SITE_URL}/{e(uses[0]['image'])}")
+                .replace("{{LICENCES}}", ld)
+                .replace("{{OUTLETS}}", "\n".join(f"    <li>{e(o)}</li>" for o in outlets))
+                .replace("{{USES}}", "\n".join(figs)))
+
+
 ROBOTS = f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n"
 
 
@@ -275,7 +324,8 @@ def main():
         if write_if_changed(path, page):
             changed.append(path)
 
-    for path, text in (("sitemap.xml", sitemap_xml(walks)), ("feed.xml", feed_xml(walks)), ("robots.txt", ROBOTS)):
+    for path, text in (("sitemap.xml", sitemap_xml(walks)), ("feed.xml", feed_xml(walks)), ("robots.txt", ROBOTS),
+                       ("seen-in.html", seen_in_html())):
         if write_if_changed(path, text):
             changed.append(path)
 

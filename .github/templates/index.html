@@ -21,239 +21,99 @@
   :root { --ink: #141218; --paper: #fbfaf7; --aged: #f5f2ea; --sepia: #7a6045; --crimson: #8c1f28; --gold: #a8832a; --gold-ink: #7d5f17; --ash: #635c52; --meta-on-ink: #a39a88; --rule: #ddd6c6; }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { color-scheme: light; background: var(--paper); }
-  body { background: var(--paper); color: var(--ink); font-family: 'EB Garamond', Georgia, serif; font-size: 18px; line-height: 1.8; }
-  .mono { font-family: 'Overpass Mono', monospace; text-transform: uppercase; }
+  body { background: var(--paper); color: var(--ink); font-family: 'EB Garamond', Georgia, serif; font-size: 18px; line-height: 1.35; }
+  a { color: inherit; text-decoration: none; }
+  a:hover .title, .links a:hover, .site-links a:hover { color: var(--crimson); }
+  :focus-visible { outline: 2px solid var(--crimson); outline-offset: 3px; }
+  [hidden] { display: none !important; }
 
-  /* ── Header ── */
-  header { background: var(--paper); color: var(--ink); border-bottom: 1px solid var(--rule); height: 60px; padding: 0 2rem; display: flex; align-items: center; gap: 1.5rem; position: sticky; top: 0; z-index: 200; }
-  .site-name { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 300; line-height: 1; white-space: nowrap; }
-  .site-name em { font-style: italic; color: var(--crimson); }
-  .site-tagline { font-style: italic; font-size: 0.95rem; color: var(--ash); display: none; }
-  .site-links { margin-left: auto; display: flex; gap: 1.5rem; align-self: center; }
-  .site-links a { font-family: 'Overpass Mono', monospace; font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ash); text-decoration: none; white-space: nowrap; }
-  .site-links a:hover { color: var(--crimson); }
+  /* ── Top ── */
+  header { max-width: 1200px; margin: 0 auto; padding: 0 1rem; height: 60px; display: flex; align-items: center; justify-content: space-between; }
+  h1 { font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; font-weight: 300; line-height: 1; }
+  h1 em { color: var(--crimson); }
+  .site-links { display: flex; gap: 1.2rem; color: var(--ash); }
+  .site-links a { padding: 0.5rem 0; }
+  .choice { max-width: 1200px; min-height: 3.2rem; margin: 0 auto; padding: 0 1rem 0.9rem; display: flex; gap: 1.6rem; }
+  .choice button { font: inherit; font-size: 1.1rem; color: var(--ash); background: none; border: 0; border-bottom: 1.5px solid transparent; padding: 0.35rem 0; cursor: pointer; }
+  .choice button:hover { color: var(--crimson); }
+  .choice button[aria-pressed="true"] { color: var(--ink); border-color: var(--crimson); }
 
-  /* ── Featured photographs ── */
-  .features { padding: 2.5rem 2rem 1rem; }
-  .feature { width: min(100%, 1200px, calc((100vh - 190px) * var(--ratio))); min-width: min(100%, 640px); margin: 0 auto 6.5rem; }
-  .feature-photo { display: block; }
-  .feature img { display: block; width: 100%; height: auto; background: var(--rule); }
-  /* photo-guard */ .feature img { pointer-events: none; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-user-drag: none; }
-  .feature figcaption { display: grid; grid-template-columns: 1fr auto; gap: 0 2rem; align-items: baseline; padding-top: 0.9rem; }
-  .feature-place { grid-column: 1 / -1; font-family: 'Overpass Mono', monospace; font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--crimson); }
-  .feature-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 300; line-height: 1.2; color: var(--ink); text-decoration: none; }
-  .feature-title em { font-style: italic; color: var(--crimson); }
-  .feature-title:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
-  .feature-licence { font-size: 0.9rem; color: var(--ash); text-underline-offset: 0.2em; }
-  .feature-licence:hover { color: var(--crimson); }
-  /* photos fade in as they are scrolled to; without JavaScript they are simply there */
-  .fade .feature { opacity: 0; transform: translateY(28px); transition: opacity 0.9s ease, transform 0.9s ease; }
-  .fade .feature.shown, .fade .feature:focus-within { opacity: 1; transform: none; }
-  @media (prefers-reduced-motion: reduce) { .fade .feature { opacity: 1; transform: none; transition: none; } }
-  @media print { .fade .feature { opacity: 1; transform: none; } }
-  .group { scroll-margin-top: 80px; margin-bottom: 4rem; }
-  .group[hidden] { display: none; }
-  .group-head { font-family: 'Cormorant Garamond', serif; font-size: 2.1rem; font-weight: 300; line-height: 1.2; }
-  .group-note { font-style: italic; color: var(--ash); margin-bottom: 1.2rem; }
+  /* ── Pictures: one list; the first one shown is large ── */
+  main { max-width: 1200px; margin: 0 auto; }
+  .pictures { display: grid; grid-template-columns: 1fr 1fr; gap: 1.7rem 0.75rem; padding: 0 1rem; }
+  .picture img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: var(--rule); }
+  /* photo-guard */ .picture img { pointer-events: none; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-user-drag: none; }
+  .title { display: block; font-family: 'Cormorant Garamond', serif; font-size: 1.22rem; line-height: 1.15; margin: 0.5rem 0 0.15rem; }
+  .place { display: block; font-size: 0.93rem; line-height: 1.25; color: var(--ash); }
+  .lead { grid-column: 1 / -1; margin: 0 -1rem 0.2rem; }
+  .lead .title { font-size: 1.85rem; margin-top: 0.7rem; }
+  .lead .title, .lead .place { padding: 0 1rem; }
 
-  /* ── Layout ── */
-  .page-wrap { max-width: 1200px; margin: 0 auto; border-top: 1px solid var(--rule); display: grid; grid-template-columns: 240px 1fr; min-height: calc(100vh - 60px); }
+  /* ── All other posts, by place ── */
+  .links { padding: 3rem 1rem; }
+  .links h2 { font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; font-weight: 300; line-height: 1.2; margin-bottom: 0.8rem; }
+  .links h3 { font-size: 0.95rem; font-weight: 400; color: var(--ash); border-top: 1px solid var(--rule); padding-top: 0.7rem; }
+  .links ul { list-style: none; columns: 2; column-gap: 0.75rem; margin-bottom: 1.6rem; }
+  .links li { break-inside: avoid; }
+  .links li a { display: block; padding: 0.42rem 0; }
 
-  /* ── Sidebar ── */
-  .sidebar { background: var(--aged); border-right: 1px solid var(--rule); padding: 1.8rem 1.4rem; position: sticky; top: 60px; height: calc(100vh - 60px); overflow-y: auto; }
-  .filters > summary { display: none; }
-  .sidebar-section { margin-bottom: 1.8rem; }
-  .sidebar-label { font-family: 'Overpass Mono', monospace; font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ash); margin-bottom: 0.5rem; display: block; }
-  .filter-sub { font-family: 'Overpass Mono', monospace; font-size: 0.64rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--sepia); margin: 0.7rem 0 0.2rem 0.6rem; display: block; }
-  .filter-buttons { display: flex; flex-direction: column; gap: 0.15rem; }
-  .filter-btn { font-family: 'Overpass Mono', monospace; font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; border: none; background: transparent; color: var(--sepia); padding: 0.3rem 0.6rem; cursor: pointer; text-align: left; transition: background 0.12s, color 0.12s; border-radius: 2px; display: flex; justify-content: space-between; gap: 0.6rem; }
-  .filter-btn .n { color: var(--ash); opacity: 0.8; }
-  .filter-btn:hover { background: rgba(122,96,69,0.12); color: var(--ink); }
-  .filter-btn.active { background: var(--ink); color: var(--gold); }
-  .filter-btn.active .n { color: var(--meta-on-ink); }
-  .filter-btn.empty { opacity: 0.4; }
-  .search-input { width: 100%; font-family: 'EB Garamond', serif; font-size: 1rem; background: var(--paper); border: 1px solid var(--rule); color: var(--ink); padding: 0.4rem 0.7rem; outline: none; border-radius: 2px; }
-  .search-input:focus { border-color: var(--gold); }
-  .search-input::placeholder { color: var(--ash); font-style: italic; }
-
-  /* ── Posts ── */
-  .posts-area { padding: 2rem 2.5rem 4rem; }
-  .results-bar { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 1.5rem; }
-  .results-count { font-family: 'Overpass Mono', monospace; font-size: 0.72rem; letter-spacing: 0.2em; color: var(--ash); text-transform: uppercase; }
-  .clear-filters { font-family: 'Overpass Mono', monospace; font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--crimson); background: none; border: none; cursor: pointer; padding: 0; }
-  .clear-filters:hover { color: var(--gold-ink); }
-  .clear-filters[hidden] { display: none; }
-
-  .post-card { display: grid; grid-template-columns: 70px 1fr; gap: 0 1.6rem; padding: 1.6rem 0; border-bottom: 1px solid var(--rule); text-decoration: none; color: inherit; transition: background 0.1s; }
-  .post-card:first-child { border-top: 1px solid var(--rule); }
-  .post-card:hover { background: rgba(168,131,42,0.05); }
-  .post-card[hidden] { display: none; }
-  .post-card.has-photo { grid-template-columns: 70px 1fr 200px; }
-  .post-thumb { grid-column: 3; grid-row: 1; width: 200px; aspect-ratio: 3 / 2; height: auto; object-fit: cover; background: var(--rule); align-self: start; margin-top: 0.3rem; }
-  /* photo-guard */ .post-thumb { pointer-events: none; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-user-drag: none; }
-  .post-date { text-align: right; padding-top: 0.1rem; }
-  .date-day { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 300; color: var(--gold); line-height: 1; display: block; }
-  .date-monthyear { font-family: 'Overpass Mono', monospace; font-size: 0.66rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ash); display: block; margin-top: 0.25rem; }
-  .post-location-label { font-family: 'Overpass Mono', monospace; font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--crimson); margin-bottom: 0.2rem; }
-  .post-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.3rem, 2.5vw, 1.65rem); font-weight: 300; line-height: 1.2; margin-bottom: 0.25rem; color: var(--ink); }
-  .post-title em { font-style: italic; color: var(--crimson); }
-  .post-subtitle { font-style: italic; font-size: 0.95rem; color: var(--sepia); margin-bottom: 0.5rem; }
-  .post-excerpt { font-size: 0.95rem; color: #4a3f30; line-height: 1.6; margin-bottom: 0.6rem; }
-  .post-meta { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
-  .tag { font-family: 'Overpass Mono', monospace; font-size: 0.64rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ash); border: 1px solid var(--rule); padding: 0.1rem 0.45rem; }
-  .tag-kind { color: var(--crimson); border-color: var(--crimson); }
-  .read-link { font-family: 'Overpass Mono', monospace; font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-ink); margin-left: auto; }
-  .no-results { font-style: italic; color: var(--ash); padding: 3rem 0; text-align: center; }
-
-  footer { background: var(--ink); color: var(--meta-on-ink); text-align: center; padding: 2rem; font-family: 'Overpass Mono', monospace; font-size: 0.68rem; letter-spacing: 0.18em; }
-  footer span { color: var(--gold); }
-  footer a { color: inherit; text-underline-offset: 0.2em; }
+  footer { background: var(--ink); color: var(--meta-on-ink); text-align: center; padding: 2rem 1rem; font-size: 0.95rem; line-height: 1.7; }
+  footer a { text-decoration: underline; text-underline-offset: 0.2em; }
   footer a:hover { color: var(--gold); }
 
-  /* ── Mobile ── */
-  @media (max-width: 720px) {
-    header { padding: 0 1rem; gap: 1rem; }
-    .site-links { gap: 0.8rem; }
-    .site-links a { letter-spacing: 0.04em; }
-    .features { padding: 0 0 0.5rem; }
-    .feature { width: 100%; margin-bottom: 3.5rem; }
-    .feature figcaption { grid-template-columns: 1fr; padding: 0.8rem 1rem 0; }
-    .page-wrap { grid-template-columns: 1fr; }
-    .sidebar { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--rule); padding: 0.9rem 1rem; }
-    .filters > summary { display: block; cursor: pointer; font-family: 'Overpass Mono', monospace; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink); padding: 0.3rem 0; }
-    .filters[open] > summary { margin-bottom: 1rem; }
-    .filter-buttons { flex-direction: row; flex-wrap: wrap; gap: 0.3rem; }
-    .filter-btn { border: 1px solid var(--rule); padding: 0.3rem 0.55rem; }
-    .filter-sub { width: 100%; margin: 0.5rem 0 0; }
-    .posts-area { padding: 1.4rem 1rem 3rem; }
-    .post-card, .post-card.has-photo { grid-template-columns: 52px 1fr; gap: 0 1rem; }
-    .post-thumb { grid-column: 2; grid-row: 1; width: 100%; margin: 0 0 0.8rem; }
-    .post-card.has-photo .post-date { grid-row: 1 / span 2; }
-    .post-card.has-photo .post-body { grid-column: 2; grid-row: 2; }
-    .date-day { font-size: 1.5rem; }
+  @media (min-width: 760px) {
+    header, .choice, .pictures, .links { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .pictures { grid-template-columns: repeat(4, 1fr); gap: 2.2rem 1.25rem; }
+    .lead { width: min(100%, (100vh - 220px) * 1.5); min-width: min(100%, 640px); margin: 0 auto 0.8rem; }
+    .lead .title { font-size: 2.1rem; }
+    .lead .title, .lead .place { padding: 0; }
+    .links ul { columns: 4; }
   }
-  @media (min-width: 900px) { .site-tagline { display: block; } }
 </style>
 </head>
 <body>
-
 <header>
-  <div class="site-name">On <em>Foot</em></div>
-  <div class="site-tagline">{{TAGLINE}}</div>
-  <nav class="site-links"><a href="#stories">Stories</a> <a href="#walks">Walks</a> <a href="seen-in.html">Seen in</a> <a href="about.html">About</a></nav>
+  <h1>On <em>Foot</em></h1>
+  <nav class="site-links"><a href="seen-in.html">Seen in</a> <a href="about.html">About</a></nav>
 </header>
-
-{{FEATURED}}
-
-<div class="page-wrap">
-
-  <aside class="sidebar">
-    <details class="filters" id="filters" open>
-      <summary>Search &amp; filter</summary>
-
-      <div class="sidebar-section">
-        <label class="sidebar-label" for="search-input">Search</label>
-        <input class="search-input" type="search" id="search-input" placeholder="Place, subject…">
-      </div>
-
-{{FILTERS}}
-    </details>
-  </aside>
-
-  <main class="posts-area">
-    <div class="results-bar">
-      <div class="results-count" id="results-count">{{COUNT}} posts</div>
-      <button class="clear-filters" id="clear-filters" hidden>Clear filters ×</button>
-    </div>
-    <div class="posts-list" id="posts-list">
-      <section class="group" id="stories">
-        <h2 class="group-head">Stories</h2>
-        <p class="group-note">One subject each, told in photographs.</p>
-        <div>
-{{STORIES}}
-        </div>
-      </section>
-      <section class="group" id="walks">
-        <h2 class="group-head">Walks</h2>
-        <p class="group-note">The archive: notes from walks, most of them guided, in London and further afield.</p>
-        <div>
-{{WALKS}}
-        </div>
-      </section>
-    </div>
-    <div class="no-results" id="no-results" hidden>Nothing matches. Try clearing a filter.</div>
-  </main>
-
-</div>
-
-<footer>
-  <span>ON FOOT</span> · {{TAGLINE}} · Est. 2026 · <a href="{{INSTAGRAM}}">Instagram</a>
-</footer>
-
+<div class="choice" id="choice" role="group" aria-label="Choose where"></div>
+<main>
+  <div class="pictures" id="pictures">
+{{PICTURES}}
+  </div>
+  <section class="links" id="links">
+    <h2>More places</h2>
+{{LINKS}}
+  </section>
+</main>
+<footer>{{TAGLINE}} · Est. 2026 · <a href="{{INSTAGRAM}}">Instagram</a></footer>
 <script>
-  const cards = Array.from(document.querySelectorAll('.post-card'));
-  const active = { kind: '', place: '', theme: '', series: '' };
-  const searchInput = document.getElementById('search-input');
-  const clearBtn = document.getElementById('clear-filters');
-  const total = cards.length;
-
-  function placeMatches(cardPlace, value) {
-    return !value || cardPlace === value || cardPlace.startsWith(value + '/');
-  }
-  function matches(card, except) {
-    const q = searchInput.value.toLowerCase().trim();
-    const d = card.dataset;
-    if (except !== 'kind' && active.kind && d.kind !== active.kind) return false;
-    if (except !== 'place' && !placeMatches(d.place, active.place)) return false;
-    if (except !== 'theme' && active.theme && !d.themes.split(' ').includes(active.theme)) return false;
-    if (except !== 'series' && active.series && !d.series.split(' ').includes(active.series)) return false;
-    if (q && !(d.search + ' ' + card.textContent.toLowerCase()).includes(q)) return false;
-    return true;
-  }
-  function update() {
-    let visible = 0;
-    cards.forEach(c => { const ok = matches(c); c.hidden = !ok; if (ok) visible++; });
-    document.querySelectorAll('.group').forEach(g => { g.hidden = !g.querySelector('.post-card:not([hidden])'); });
-    // live counts: how many posts each button would show, given the other filters
-    document.querySelectorAll('.filter-btn[data-filter]').forEach(btn => {
-      const f = btn.dataset.filter, v = btn.dataset.value;
-      const n = cards.filter(c => matches(c, f) && (f === 'place' ? placeMatches(c.dataset.place, v)
-                 : f === 'kind' ? !v || c.dataset.kind === v
-                 : !v || c.dataset[f === 'theme' ? 'themes' : 'series'].split(' ').includes(v))).length;
-      btn.querySelector('.n').textContent = n;
-      btn.classList.toggle('empty', n === 0 && !btn.classList.contains('active'));
+  // All, London or Beyond London. The choice is kept in the address, so the back button returns to it.
+  const pictures = [...document.querySelectorAll('.picture')];
+  const parts = [...document.querySelectorAll('.links [data-region]')];
+  const buttons = [['All', ''], ['London', 'london'], ['Beyond London', 'beyond']].map(([text, region]) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = text; b.dataset.region = region;
+    b.addEventListener('click', () => {
+      history.replaceState(null, '', region ? '#' + region : location.pathname);
+      choose(region);
     });
-    document.getElementById('results-count').textContent =
-      visible === total ? `${total} posts` : `${visible} of ${total} posts`;
-    document.getElementById('no-results').hidden = visible > 0;
-    clearBtn.hidden = !(active.kind || active.place || active.theme || active.series || searchInput.value.trim());
-  }
-  function select(filter, value) {
-    active[filter] = value;
-    document.querySelectorAll(`.filter-btn[data-filter="${filter}"]`).forEach(b =>
-      b.classList.toggle('active', b.dataset.value === value));
-    update();
-  }
-  document.querySelectorAll('.filter-btn[data-filter]').forEach(btn =>
-    btn.addEventListener('click', () => select(btn.dataset.filter, btn.dataset.value)));
-  searchInput.addEventListener('input', update);
-  clearBtn.addEventListener('click', () => {
-    searchInput.value = '';
-    ['kind', 'place', 'theme', 'series'].forEach(f => select(f, ''));
+    document.getElementById('choice').append(b);
+    return b;
   });
-  // filters start collapsed on phones
-  if (window.matchMedia('(max-width: 720px)').matches) document.getElementById('filters').open = false;
-  update();
-
-  // fade in each featured photo below the first as it is scrolled to
-  if ('IntersectionObserver' in window) {
-    const features = Array.from(document.querySelectorAll('.feature'));
-    const seen = new IntersectionObserver(entries => entries.forEach(en => {
-      if (en.isIntersecting) { en.target.classList.add('shown'); seen.unobserve(en.target); }
-    }), { rootMargin: '0px 0px -12% 0px' });
-    features.forEach((f, i) => i ? seen.observe(f) : f.classList.add('shown'));
-    document.documentElement.classList.add('fade');
+  function choose(region) {
+    [...pictures, ...parts].forEach(x => { x.hidden = Boolean(region) && x.dataset.region !== region; });
+    const first = pictures.find(p => !p.hidden);
+    pictures.forEach(p => {
+      p.classList.toggle('lead', p === first);
+      p.querySelector('img').sizes = p === first ? '{{LEAD_SIZES}}' : '{{CARD_SIZES}}';
+    });
+    document.getElementById('links').hidden = parts.every(p => p.hidden);
+    buttons.forEach(b => b.setAttribute('aria-pressed', b.dataset.region === region));
   }
+  const fromAddress = () => { const r = location.hash.slice(1); choose(r === 'london' || r === 'beyond' ? r : ''); };
+  window.addEventListener('hashchange', fromAddress);
+  fromAddress();
 </script>
 </body>
 </html>

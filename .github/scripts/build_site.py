@@ -3,9 +3,9 @@
 Build the site from the posts.
 
 Each post carries a <script type="application/json" id="walk-meta"> block with its
-date, place, themes, series and card text. From those this script:
-  1. writes index.html from .github/templates/index.html (featured photos from
-     _data/homepage.json, cards, filters, counts);
+date, place, themes and card text. From those this script:
+  1. writes index.html from .github/templates/index.html (pictures in the order
+     of _data/homepage.json, then plain links to all other posts);
   2. writes a "More from On Foot" block (previous/next and related posts) at the foot of each post;
   3. makes sure each post has the shared stylesheet, nav bar and meta tags;
   4. writes seen-in.html from _data/seen-in.json and .github/templates/seen-in.html.
@@ -20,16 +20,17 @@ import json
 import os
 import re
 import sys
-from collections import Counter
 
 sys.path.insert(0, os.path.dirname(__file__))
 from make_variants import dims  # noqa: E402
-from onfoot import (DEFAULT_KIND, GETTY_LICENCE, INSTAGRAM, KINDS, PHOTOGRAPHER, PLACE_GROUPS, PLACES, SERIES, SITE_DESCRIPTION,  # noqa: E402
-                    SITE_NAME, SITE_TITLE, SITE_URL, STORY_KINDS, TAGLINE, THEMES, finalise_post, label, read_walk_meta, set_photo_licences)
+from onfoot import (DEFAULT_KIND, GETTY_LICENCE, INSTAGRAM, PHOTOGRAPHER, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE,  # noqa: E402
+                    SITE_URL, TAGLINE, finalise_post, read_walk_meta, set_photo_licences)
 
 TEMPLATE = ".github/templates/index.html"
 HOMEPAGE = "_data/homepage.json"
 SEEN_IN = "_data/seen-in.json"
+LEAD_SIZES = "(max-width: 1200px) 100vw, 1200px"
+CARD_SIZES = "(max-width: 759px) 50vw, 285px"
 SEEN_TEMPLATE = ".github/templates/seen-in.html"
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 e = lambda t: html.escape(t or "", quote=True)
@@ -79,7 +80,7 @@ def load_walks():
 
 
 def lead_photo(slug, page):
-    """The post's first photo, for its homepage card: (src, alt), preferring images/<slug>/card.jpg."""
+    """The post's first photo for the feed: (src, alt), preferring images/<slug>/card.jpg."""
     m = re.search(r'<figure class="photo[^"]*"[^>]*>\s*<img src="\.\./(images/[^"]+)"[^>]*? alt="([^"]*)"', page)
     if not m:
         return None
@@ -101,63 +102,61 @@ def fmt_date(iso):
     return int(d), f"{MONTHS[int(m) - 1]} {y}"
 
 
-def card_html(w):
-    day, monthyear = fmt_date(w["date"])
-    tags = '<span class="tag tag-kind">Self-guided</span>' if w["kind"] == "self-guided" else ""
-    tags += "".join(f'<span class="tag">{e(label(THEMES, t))}</span>' for t in w.get("themes", []))
-    photo = w.get("lead_photo")
-    thumb = (f'\n        <img class="post-thumb" src="{photo[0]}" alt="" loading="lazy" width="480" height="320">'
-             if photo else "")
-    cls = "post-card has-photo" if photo else "post-card"
-    return f'''      <a class="{cls}" href="_posts/{w["slug"]}.html" data-kind="{e(w["kind"])}" data-place="{e(w.get("place"))}" data-themes="{e(" ".join(w.get("themes", [])))}" data-series="{e(" ".join(w.get("series", [])))}" data-search="{e(w.get("search", "").lower())}">
-        <div class="post-date"><span class="date-day">{day}</span><span class="date-monthyear">{monthyear}</span></div>{thumb}
-        <div class="post-body">
-          <div class="post-location-label">{e(w.get("location_label"))}</div>
-          <h2 class="post-title">{w["title_html"]}</h2>
-          <div class="post-subtitle">{e(w.get("subtitle"))}</div>
-          <div class="post-excerpt">{e(w.get("excerpt"))}</div>
-          <div class="post-meta">{tags}<span class="read-link">Read &rarr;</span></div>
-        </div>
-      </a>'''
+def region(w):
+    return "london" if w.get("place", "").startswith("london") else "beyond"
 
 
-def featured_html(walks):
-    """The large photographs at the top of the homepage: the cover of each post named in _data/homepage.json."""
+def card_title(w):
+    return e(w["card_title"]) if w.get("card_title") else re.sub(r"<[^>]+>", "", w["title_html"])
+
+
+def card_place(w):
+    return e(w.get("card_place") or w.get("location_label"))
+
+
+def picture_html(w, first):
+    """One homepage picture: photo, short title, place. The first one shown is the large one."""
+    c, folder = w["cover"], os.path.dirname(w["cover"]["src"])
+    copies = [(f"{folder}/card-600-{os.path.basename(c['src'])}", 600), (f"{folder}/card.jpg", 960)]
+    width, height = dims(c["src"])
+    if 1.4 < width / height < 1.6:   # other shapes use the copies cut to 3:2
+        copies.append((c["src"], width))
+    copies = [x for x in copies if os.path.exists(x[0])] or [(c["src"], width)]
+    srcset = ", ".join(f"{src} {n}w" for src, n in copies)
+    return f'''    <a class="picture{" lead" if first else ""}" data-region="{region(w)}" href="_posts/{w["slug"]}.html">
+      <img src="{copies[0][0]}" srcset="{srcset}" sizes="{LEAD_SIZES if first else CARD_SIZES}" alt="{c["alt"]}" {'fetchpriority="high"' if first else 'loading="lazy"'} width="600" height="400">
+      <span class="title">{card_title(w)}</span>
+      <span class="place">{card_place(w)}</span>
+    </a>'''
+
+
+def homepage(walks):
+    """(pictures, links): the posts named in _data/homepage.json in that order, and all the others by place."""
     by_slug = {w["slug"]: w for w in walks}
-    figs = []
-    for slug in json.load(open(HOMEPAGE, encoding="utf-8"))["featured"]:
+    pictures = []
+    for slug in json.load(open(HOMEPAGE, encoding="utf-8"))["pictures"]:
         w = by_slug.get(slug)
-        c = w and w["cover"]
-        if not c or not os.path.exists(c["src"]):
+        if not (w and w["cover"] and os.path.exists(w["cover"]["src"])):
             warnings.append(f"{slug}: named in {HOMEPAGE} but has no post or no cover photo; left out.")
             continue
-        width, height = dims(c["src"])
-        ratio = round(width / height, 3)
-        small = c["src"][:-4] + "-800.jpg"
-        srcset = ""
-        if os.path.exists(small):
-            srcset = (f' srcset="{small} {dims(small)[0]}w, {c["src"]} {width}w"'
-                      f' sizes="(max-width: 720px) 100vw, min(100vw - 4rem, 1200px, (100vh - 190px) * {ratio})"')
-        first = not figs
-        url = f"_posts/{slug}.html"
-        licence = (f'\n      <a class="feature-licence" href="https://www.gettyimages.com/detail/{c["getty"]}">Licence on Getty Images</a>'
-                   if c["getty"] else "")
-        figs.append(f'''  <figure class="feature" style="--ratio: {ratio}">
-    <a class="feature-photo" href="{url}" tabindex="-1"><img src="{c["src"]}"{srcset} alt="{c["alt"]}" {'fetchpriority="high"' if first else 'loading="lazy"'} width="{width}" height="{height}"></a>
-    <figcaption>
-      <span class="feature-place">{e(w.get("location_label"))}</span>
-      <a class="feature-title" href="{url}">{w["title_html"]}</a>{licence}
-    </figcaption>
-  </figure>''')
-    if not figs:
-        return ""
-    return '<section class="features" aria-label="Featured photographs">\n' + "\n".join(figs) + "\n</section>\n"
+        pictures.append(w)
+    shown = {w["slug"] for w in pictures}
+    return pictures, sorted((w for w in walks if w["slug"] not in shown), key=lambda w: (w.get("card_place") or w.get("location_label") or "").lower())
+
+
+def links_html(links):
+    out = []
+    for code, name in (("london", "London"), ("beyond", "Beyond London")):
+        rows = [f'      <li><a href="_posts/{w["slug"]}.html">{card_place(w)}</a></li>' for w in links if region(w) == code]
+        if rows:
+            out.append(f'    <div data-region="{code}">\n      <h3>{name}</h3>\n      <ul>\n' + "\n".join(rows) + "\n      </ul>\n    </div>")
+    return "\n".join(out)
 
 
 def og_image(walks):
-    """Share picture for the homepage: the first featured photo."""
+    """Share picture for the homepage: the first picture."""
     by_slug = {w["slug"]: w for w in walks}
-    for slug in json.load(open(HOMEPAGE, encoding="utf-8"))["featured"]:
+    for slug in json.load(open(HOMEPAGE, encoding="utf-8"))["pictures"]:
         c = by_slug.get(slug, {}).get("cover")
         if c and os.path.exists(c["src"]):
             w, h = dims(c["src"])
@@ -165,50 +164,6 @@ def og_image(walks):
                     f'<meta property="og:image:width" content="{w}">\n<meta property="og:image:height" content="{h}">\n'
                     f'<meta property="og:image:alt" content="{c["alt"]}">\n')
     return ""
-
-
-def button(filter_, value, text, n, active=False):
-    cls = "filter-btn active" if active else "filter-btn"
-    return f'          <button class="{cls}" data-filter="{filter_}" data-value="{e(value)}"><span>{e(text)}</span><span class="n">{n}</span></button>'
-
-
-def filters_html(walks):
-    total = len(walks)
-    kinds = Counter(w["kind"] for w in walks)
-    out = ['      <div class="sidebar-section">', '        <span class="sidebar-label">Kind</span>',
-           '        <div class="filter-buttons">', button("kind", "", "Everything", total, True)]
-    out += [button("kind", k, label(KINDS, k), kinds[k])
-            for k in list(KINDS) + sorted(set(kinds) - set(KINDS)) if kinds[k]]
-    out += ["        </div>", "      </div>"]
-    places = Counter(w.get("place", "") for w in walks)
-    groups = Counter(p.split("/")[0] for p in places.elements() if p)
-    out += ['      <div class="sidebar-section">', '        <span class="sidebar-label">Where</span>',
-           '        <div class="filter-buttons">', button("place", "", "Everywhere", total, True)]
-    for g in list(PLACE_GROUPS) + sorted(set(groups) - set(PLACE_GROUPS)):
-        if not groups[g]:
-            continue
-        out.append(f'          <span class="filter-sub">{e(label(PLACE_GROUPS, g))}</span>')
-        out.append(button("place", g, {"london": "All London", "uk": "All rest of UK", "abroad": "All abroad"}.get(g, "All"), groups[g]))
-        subs = sorted((p for p in places if p.startswith(g + "/")),
-                      key=lambda p: (list(PLACES).index(p) if p in PLACES else 99, label(PLACES, p)))
-        out += [button("place", p, label(PLACES, p), places[p]) for p in subs]
-    out += ["        </div>", "      </div>"]
-
-    themes = Counter(t for w in walks for t in w.get("themes", []))
-    out += ['      <div class="sidebar-section">', '        <span class="sidebar-label">Theme</span>',
-            '        <div class="filter-buttons">', button("theme", "", "All themes", total, True)]
-    out += [button("theme", t, label(THEMES, t), n)
-            for t, n in sorted(themes.items(), key=lambda kv: label(THEMES, kv[0]))]
-    out += ["        </div>", "      </div>"]
-
-    series = Counter(s for w in walks for s in w.get("series", []))
-    if series:
-        out += ['      <div class="sidebar-section">', '        <span class="sidebar-label">Organised by</span>',
-                '        <div class="filter-buttons">', button("series", "", "Anyone", total, True)]
-        out += [button("series", s, label(SERIES, s), n)
-                for s, n in sorted(series.items(), key=lambda kv: label(SERIES, kv[0]))]
-        out += ["        </div>", "      </div>"]
-    return "\n".join(out)
 
 
 def related(w, walks, exclude):
@@ -249,7 +204,7 @@ def walk_links_html(i, walks):
         parts.append('  <nav class="walk-pn">' + "".join(pn) + "</nav>")
     if rel:
         parts.append('  <div class="walk-related">' + "".join(link(o, "Related") for o in rel) + "</div>")
-    parts += ['  <a class="walk-index" href="../index.html#stories">All stories and walks &rarr;</a>', "</aside>",
+    parts += ['  <a class="walk-index" href="../index.html">All posts &rarr;</a>', "</aside>",
               "<!-- /walk-links -->"]
     return "\n".join(parts) + "\n"
 
@@ -362,17 +317,14 @@ def main():
     changed = []
 
     tpl = open(TEMPLATE, encoding="utf-8").read()
-    stories = [w for w in walks if w["kind"] in STORY_KINDS]
-    archive = [w for w in walks if w["kind"] not in STORY_KINDS]
+    pictures, links = homepage(walks)
     index = (tpl.replace("{{SITE_URL}}", SITE_URL)
                 .replace("{{SITE_NAME}}", e(SITE_NAME)).replace("{{SITE_TITLE}}", e(SITE_TITLE))
                 .replace("{{TAGLINE}}", e(TAGLINE)).replace("{{INSTAGRAM}}", INSTAGRAM).replace("{{DESCRIPTION}}", e(SITE_DESCRIPTION))
                 .replace("{{OG_IMAGE}}", og_image(walks))
-                .replace("{{FEATURED}}", featured_html(walks))
-                .replace("{{FILTERS}}", filters_html(walks))
-                .replace("{{STORIES}}", "\n\n".join(card_html(w) for w in stories))
-                .replace("{{WALKS}}", "\n\n".join(card_html(w) for w in archive))
-                .replace("{{COUNT}}", str(len(walks))))
+                .replace("{{LEAD_SIZES}}", LEAD_SIZES).replace("{{CARD_SIZES}}", CARD_SIZES)
+                .replace("{{PICTURES}}", "\n".join(picture_html(w, i == 0) for i, w in enumerate(pictures)))
+                .replace("{{LINKS}}", links_html(links)))
     if write_if_changed("index.html", index):
         changed.append("index.html")
 
@@ -399,7 +351,7 @@ def main():
             changed.append(path)
 
 
-    print(f"{len(walks)} posts ({len(stories)} stories, {len(archive)} walks); {len(changed)} files updated.")
+    print(f"{len(walks)} posts ({len(pictures)} pictures, {len(links)} links on the homepage); {len(changed)} files updated.")
     print(f"Image licence markup: {photos} photos, {licensed} with Getty licence fields.")
     for c in changed:
         print("  updated", c)

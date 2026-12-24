@@ -1,18 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>On Foot — Walking Tour Notes</title>
+    <title>On Foot — Photographs and the Stories Behind Them</title>
     <link>https://gpmdyg9b4z-spec.github.io/on-foot-blog/</link>
     <atom:link href="https://gpmdyg9b4z-spec.github.io/on-foot-blog/feed.xml" rel="self" type="application/rss+xml"/>
-    <description>Guided walking tours in London and further afield, written up from notes and photographed for Getty Images.</description>
+    <description>Photographs by Sergio Amiti, a London-based editorial photographer, and the stories behind them, with an archive of notes from guided walks.</description>
     <language>en-gb</language>
     <item>
       <title>Did Jimi Hendrix Give London Its Parakeets? — Hyde Park · Westminster</title>
       <link>https://gpmdyg9b4z-spec.github.io/on-foot-blog/_posts/london-parakeets-hendrix-2027.html</link>
       <guid isPermaLink="true">https://gpmdyg9b4z-spec.github.io/on-foot-blog/_posts/london-parakeets-hendrix-2027.html</guid>
-      <pubDate>Sat, 02 Jan 2027 12:00:00 +0000</pubDate>
+      <pubDate>Thu, 24 Dec 2026 12:00:00 +0000</pubDate>
       <description>The story says Hendrix released a pair on Carnaby Street. Scientists tested it with a method made for tracking serial criminals.</description>
       <enclosure url="https://gpmdyg9b4z-spec.github.io/on-foot-blog/images/london-parakeets-hendrix-2027/card.jpg" type="image/jpeg" length="0"/>
+    </item>
+    <item>
+      <title>Why Do 450 Monkeys Live on a Hill for 50? — Swayambhunath · Kathmandu, Nepal</title>
+      <link>https://gpmdyg9b4z-spec.github.io/on-foot-blog/_posts/kathmandu-monkey-temple-2027.html</link>
+      <guid isPermaLink="true">https://gpmdyg9b4z-spec.github.io/on-foot-blog/_posts/kathmandu-monkey-temple-2027.html</guid>
+      <pubDate>Thu, 24 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Kathmandu&#x27;s Monkey Temple holds about ten times more monkeys than its trees can feed. The difference is us.</description>
+      <enclosure url="https://gpmdyg9b4z-spec.github.io/on-foot-blog/images/kathmandu-monkey-temple-2027/card.jpg" type="image/jpeg" length="0"/>
     </item>
     <item>
       <title>A High Lake, Black Glass &amp; Monasteries in the Forest — Lake Sevan &amp; Dilijan · Armenia</title>
@@ -157,14 +165,6 @@
       <pubDate>Sun, 23 Aug 2026 12:00:00 +0000</pubDate>
       <description>A neo-Gothic cathedral built twice, a mosque designed by a Christian architect, the old Stadhuis where two hundred people were killed in a single night in 1740, the last Dutch drawbridge in Batavia, and a national monument whose flame took fourteen years to light — ending, fittingly, on a stop about the fastest-sinking city on Earth.</description>
       <enclosure url="https://gpmdyg9b4z-spec.github.io/on-foot-blog/images/jakarta-highlights-2026/card.jpg" type="image/jpeg" length="0"/>
-    </item>
-    <item>
-      <title>The Largest Lizard on Earth and the Myth in Its Bite — Komodo National Park · Indonesia</title>
-      <link>https://gpmdyg9b4z-spec.github.io/on-foot-blog/_posts/komodo-national-park-2026.html</link>
-      <guid isPermaLink="true">https://gpmdyg9b4z-spec.github.io/on-foot-blog/_posts/komodo-national-park-2026.html</guid>
-      <pubDate>Fri, 21 Aug 2026 12:00:00 +0000</pubDate>
-      <description>A ten-hour boat loop through the national park: the 815-step climb up Padar for its three-coloured beaches, the foraminifera behind Pink Beach&#x27;s sand, a ranger-led search for the dragons themselves — and the venom myth their bite finally put to rest in 2009, three years after the &quot;just bacteria&quot; story was disproven.</description>
-      <enclosure url="https://gpmdyg9b4z-spec.github.io/on-foot-blog/images/komodo-national-park-2026/card.jpg" type="image/jpeg" length="0"/>
     </item>
   </channel>
 </rss>

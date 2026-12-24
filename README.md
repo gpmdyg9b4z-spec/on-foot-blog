@@ -1,10 +1,10 @@
-# On Foot — Walking Tour Notes
+# On Foot
 
-A static blog written up from walking tour notes via GitHub Actions + Claude API.
+A photographer's site: photographs and the stories behind them, with an archive of notes from guided walks. A static site, built by GitHub Actions; walk posts can be written up from notes with the Claude API.
 
 ## How it works
 
-The homepage (`index.html`) and the "More walks" links at the foot of each post are **generated** from the posts by `.github/scripts/build_site.py`. Don't edit `index.html` by hand; change `.github/templates/index.html` instead.
+The homepage (`index.html`) and the "More from On Foot" links at the foot of each post are **generated** from the posts by `.github/scripts/build_site.py`. Don't edit `index.html` by hand; change `.github/templates/index.html` instead.
 
 Every post carries a small data block in its `<head>` that drives its homepage card, the filters and the related-walk links:
 
@@ -25,8 +25,8 @@ Every post carries a small data block in its `<head>` that drives its homepage c
 </script>
 ```
 
-- `photo_year` (optional): the year the pictures were taken, for the copyright line, when it differs from `date`. A photo story made from older pictures uses its publication day as `date`, so it appears at the top of the homepage.
-- `kind`: `walk` (a guided walk; the default when the field is missing), `self-guided` (a walk done from a published route, app or itinerary, with no guide), `place`, `event` or `essay` (photo essay). Drives the Kind filter on the homepage; a self-guided walk also gets a "Self-guided" tag on its card.
+- `photo_year` (optional): the year the pictures were taken, for the copyright line, when it differs from `date`. A photo story made from older pictures uses its publication day as `date`, so it appears at the top of the list.
+- `kind`: `walk` (a guided walk; the default when the field is missing), `self-guided` (a walk done from a published route, app or itinerary, with no guide), `place`, `event` or `essay` (photo story). Drives the Kind filter on the homepage. `essay`, `event` and `place` posts are listed first, under Stories; the rest are listed under Walks (`STORY_KINDS` in `onfoot.py`); a self-guided walk also gets a "Self-guided" tag on its card.
 - `place`: `london/central`, `london/n`, `london/nw`, `london/e`, `london/se`, `london/sw`, `london/w`, `uk/<county>` or `abroad/<country>`.
 - `themes` (1–3): `architecture`, `regeneration`, `industry`, `water`, `nature`, `faith`, `migration`, `war`, `ancient`, `medieval`, `science`, `arts`, `empire`, `activism`, `food`.
 - `series`: `open-house`, `lfa`, `open-city`, `free-tours`, or empty.
@@ -38,6 +38,8 @@ Labels for these codes live in `.github/scripts/onfoot.py`; a new code works str
 **Upload a finished post** to `_posts/` (include the data block above). On push to `main`, the Action rebuilds the homepage and walk links and commits the result. A post without a data block still appears, at the bottom, with a warning in the Action log.
 
 **Or push your notes** to `_notes/<slug>.txt`. The Action sends it to Claude, which writes the post (using the newest post as its template), the data block, and a metadata sidecar in `_data/<slug>.json` for Getty captioning; then it rebuilds the site. To regenerate a post, run the workflow manually from the **Actions** tab with its slug.
+
+**How the Action builds:** `.github/scripts/build_and_push.sh` always starts from the newest `main` and tries again if another merge gets in first, so merges close together do not lose a build.
 
 **Removing a post:** GitHub Pages has no server redirects here, so replace the file in `_posts/` with a small page that forwards readers (copy `_posts/british-library-2023.html` and change the two addresses). The build leaves such pages out of the homepage, the links, the feed and the sitemap. Delete the post's folder in `images/` and its file in `_data/`, if it has one.
 
@@ -92,7 +94,7 @@ seen-in.html      ← published uses (generated — edit _data/seen-in.json)
     generate-post.yml   ← the Action
   scripts/
     generate_post.py    ← calls the Claude API, writes post HTML + sidecar
-    build_site.py       ← builds index.html and the "More walks" links from the posts
+    build_site.py       ← builds index.html and the "More from On Foot" links from the posts
     make_variants.py    ← 1200px cap, 800px copies + srcset (run by the Action)
     onfoot.py           ← shared helpers and the theme/place/series vocabularies
   templates/
@@ -122,7 +124,7 @@ The homepage card shows the post's first photo. If `images/<slug>/card.jpg` exis
 
 ## Homepage photographs
 
-The homepage opens with large photographs that fade in on scrolling, followed by the full list of walks. They are the covers of the posts named in `_data/homepage.json`, in that order. To change them, edit that list of post names; six to eight works best. Choose posts whose cover has a star or a purple label in Lightroom. The first one is also the homepage's share picture.
+The homepage opens with large photographs that fade in on scrolling, followed by the stories and then the walks. They are the covers of the posts named in `_data/homepage.json`, in that order. To change them, edit that list of post names; six to eight works best. Choose posts whose cover has a star or a purple label in Lightroom. The first one is also the homepage's share picture.
 
 ## Seen in
 

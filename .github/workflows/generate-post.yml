@@ -13,6 +13,7 @@ on:
       - '_notes/**.txt'
       - '_posts/**'
       - '_data/seen-in.json'
+      - '_data/homepage.json'
       - 'assets/**'
       - 'images/**'
       - '.github/templates/**'

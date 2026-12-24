@@ -14,28 +14,51 @@
 <meta property="og:description" content="A personal record of guided walking tours in London and further afield — what the guide said, what was noticed, and what lingered.">
 <meta property="og:url" content="https://gpmdyg9b4z-spec.github.io/on-foot-blog/">
 <meta property="og:locale" content="en_GB">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://gpmdyg9b4z-spec.github.io/on-foot-blog/images/green-park-brick-lane-2026/1-2306310066.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="801">
+<meta property="og:image:alt" content="A woman with her face painted as a white and black sugar skull, wearing a tall crown of pink and red roses and black lace, in front of trees in bright yellow leaf">
+<meta name="twitter:card" content="summary_large_image">
 <!-- GENERATED FILE: edit .github/templates/index.html and run .github/scripts/build_site.py -->
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Overpass+Mono:wght@300;400&display=swap" rel="stylesheet">
 <style>
-  :root { --ink: #141218; --paper: #f4f0e6; --aged: #e6dcc8; --sepia: #7a6045; --crimson: #8c1f28; --gold: #a8832a; --gold-ink: #7d5f17; --ash: #635c52; --meta-on-ink: #a39a88; --rule: #cfc3ab; }
+  :root { --ink: #141218; --paper: #fbfaf7; --aged: #f5f2ea; --sepia: #7a6045; --crimson: #8c1f28; --gold: #a8832a; --gold-ink: #7d5f17; --ash: #635c52; --meta-on-ink: #a39a88; --rule: #ddd6c6; }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { color-scheme: light; background: var(--paper); }
   body { background: var(--paper); color: var(--ink); font-family: 'EB Garamond', Georgia, serif; font-size: 18px; line-height: 1.8; }
-  body::before { content: ''; position: fixed; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E"); pointer-events: none; z-index: 100; }
   .mono { font-family: 'Overpass Mono', monospace; text-transform: uppercase; }
 
   /* ── Header ── */
-  header { background: var(--ink); color: var(--paper); padding: 1.4rem 2rem; display: flex; align-items: baseline; gap: 1.5rem; position: sticky; top: 0; z-index: 200; }
+  header { background: var(--paper); color: var(--ink); border-bottom: 1px solid var(--rule); height: 60px; padding: 0 2rem; display: flex; align-items: center; gap: 1.5rem; position: sticky; top: 0; z-index: 200; }
   .site-name { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 300; line-height: 1; white-space: nowrap; }
-  .site-name em { font-style: italic; color: var(--gold); }
-  .site-tagline { font-style: italic; font-size: 0.95rem; color: var(--meta-on-ink); display: none; }
+  .site-name em { font-style: italic; color: var(--crimson); }
+  .site-tagline { font-style: italic; font-size: 0.95rem; color: var(--ash); display: none; }
   .site-links { margin-left: auto; display: flex; gap: 1.5rem; align-self: center; }
-  .site-links a { font-family: 'Overpass Mono', monospace; font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--meta-on-ink); text-decoration: none; }
-  .site-links a:hover { color: var(--gold); }
+  .site-links a { font-family: 'Overpass Mono', monospace; font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ash); text-decoration: none; white-space: nowrap; }
+  .site-links a:hover { color: var(--crimson); }
+
+  /* ── Featured photographs ── */
+  .features { padding: 2.5rem 2rem 1rem; }
+  .feature { width: min(100%, 1200px, calc((100vh - 190px) * var(--ratio))); min-width: min(100%, 640px); margin: 0 auto 6.5rem; }
+  .feature-photo { display: block; }
+  .feature img { display: block; width: 100%; height: auto; background: var(--rule); }
+  /* photo-guard */ .feature img { pointer-events: none; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-user-drag: none; }
+  .feature figcaption { display: grid; grid-template-columns: 1fr auto; gap: 0 2rem; align-items: baseline; padding-top: 0.9rem; }
+  .feature-place { grid-column: 1 / -1; font-family: 'Overpass Mono', monospace; font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--crimson); }
+  .feature-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 300; line-height: 1.2; color: var(--ink); text-decoration: none; }
+  .feature-title em { font-style: italic; color: var(--crimson); }
+  .feature-title:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+  .feature-licence { font-size: 0.9rem; color: var(--ash); text-underline-offset: 0.2em; }
+  .feature-licence:hover { color: var(--crimson); }
+  /* photos fade in as they are scrolled to; without JavaScript they are simply there */
+  .fade .feature { opacity: 0; transform: translateY(28px); transition: opacity 0.9s ease, transform 0.9s ease; }
+  .fade .feature.shown, .fade .feature:focus-within { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .fade .feature { opacity: 1; transform: none; transition: none; } }
+  @media print { .fade .feature { opacity: 1; transform: none; } }
+  .walks-head { max-width: 1200px; margin: 0 auto; padding: 1.5rem 2rem 1.2rem; font-family: 'Cormorant Garamond', serif; font-size: 2.1rem; font-weight: 300; line-height: 1.2; scroll-margin-top: 60px; }
 
   /* ── Layout ── */
-  .page-wrap { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 240px 1fr; min-height: calc(100vh - 60px); }
+  .page-wrap { max-width: 1200px; margin: 0 auto; border-top: 1px solid var(--rule); display: grid; grid-template-columns: 240px 1fr; min-height: calc(100vh - 60px); }
 
   /* ── Sidebar ── */
   .sidebar { background: var(--aged); border-right: 1px solid var(--rule); padding: 1.8rem 1.4rem; position: sticky; top: 60px; height: calc(100vh - 60px); overflow-y: auto; }
@@ -88,7 +111,13 @@
 
   /* ── Mobile ── */
   @media (max-width: 720px) {
-    header { padding: 1.1rem 1rem; }
+    header { padding: 0 1rem; gap: 1rem; }
+    .site-links { gap: 1rem; }
+    .site-links a { letter-spacing: 0.1em; }
+    .features { padding: 0 0 0.5rem; }
+    .feature { width: 100%; margin-bottom: 3.5rem; }
+    .feature figcaption { grid-template-columns: 1fr; padding: 0.8rem 1rem 0; }
+    .walks-head { padding: 1rem 1rem 0.9rem; }
     .page-wrap { grid-template-columns: 1fr; }
     .sidebar { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--rule); padding: 0.9rem 1rem; }
     .filters > summary { display: block; cursor: pointer; font-family: 'Overpass Mono', monospace; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink); padding: 0.3rem 0; }
@@ -111,8 +140,77 @@
 <header>
   <div class="site-name">On <em>Foot</em></div>
   <div class="site-tagline">Notes from the street, the square and the river's edge</div>
-  <nav class="site-links"><a href="seen-in.html">Seen in</a> <a href="about.html">About</a></nav>
+  <nav class="site-links"><a href="#walks">All walks</a> <a href="seen-in.html">Seen in</a> <a href="about.html">About</a></nav>
 </header>
+
+<section class="features" aria-label="Featured photographs">
+  <figure class="feature" style="--ratio: 1.498">
+    <a class="feature-photo" href="_posts/green-park-brick-lane-2026.html" tabindex="-1"><img src="images/green-park-brick-lane-2026/1-2306310066.jpg" srcset="images/green-park-brick-lane-2026/1-2306310066-800.jpg 800w, images/green-park-brick-lane-2026/1-2306310066.jpg 1200w" sizes="(max-width: 720px) 100vw, min(100vw - 4rem, 1200px, (100vh - 190px) * 1.498)" alt="A woman with her face painted as a white and black sugar skull, wearing a tall crown of pink and red roses and black lace, in front of trees in bright yellow leaf" fetchpriority="high" width="1200" height="801"></a>
+    <figcaption>
+      <span class="feature-place">Green Park to Brick Lane · Clerkenwell &amp; Columbia Road</span>
+      <a class="feature-title" href="_posts/green-park-brick-lane-2026.html">A Lotus, a Phone Box &amp; <em>the Day of the Dead</em></a>
+      <a class="feature-licence" href="https://www.gettyimages.com/detail/2306310066">Licence on Getty Images</a>
+    </figcaption>
+  </figure>
+  <figure class="feature" style="--ratio: 2.913">
+    <a class="feature-photo" href="_posts/komodo-national-park-2026.html" tabindex="-1"><img src="images/komodo-national-park-2026/3-2301924110.jpg" srcset="images/komodo-national-park-2026/3-2301924110-800.jpg 800w, images/komodo-national-park-2026/3-2301924110.jpg 1200w" sizes="(max-width: 720px) 100vw, min(100vw - 4rem, 1200px, (100vh - 190px) * 2.913)" alt="Panoramic view from the summit viewpoint on Padar Island, looking across dry brown ridges and rocky headlands to a white sand bay, a dark pebble be" loading="lazy" width="1200" height="412"></a>
+    <figcaption>
+      <span class="feature-place">Komodo National Park · Indonesia</span>
+      <a class="feature-title" href="_posts/komodo-national-park-2026.html">The Largest Lizard on Earth <em>and the Myth in Its Bite</em></a>
+      <a class="feature-licence" href="https://www.gettyimages.com/detail/2301924110">Licence on Getty Images</a>
+    </figcaption>
+  </figure>
+  <figure class="feature" style="--ratio: 1.498">
+    <a class="feature-photo" href="_posts/remembrance-sunday-walk-2026.html" tabindex="-1"><img src="images/remembrance-sunday-walk-2026/1-2306859499.jpg" srcset="images/remembrance-sunday-walk-2026/1-2306859499-800.jpg 800w, images/remembrance-sunday-walk-2026/1-2306859499.jpg 1200w" sizes="(max-width: 720px) 100vw, min(100vw - 4rem, 1200px, (100vh - 190px) * 1.498)" alt="Two riders of the King&#x27;s Troop Royal Horse Artillery in black busbies and gold-braided jackets, on black horses, pass a dark green field gun with large spoked wheels, two police officers behind it, below a wall covered in red creeper" loading="lazy" width="1200" height="801"></a>
+    <figcaption>
+      <span class="feature-place">Waterloo to Knightsbridge · Whitehall &amp; the Royal Parks</span>
+      <a class="feature-title" href="_posts/remembrance-sunday-walk-2026.html">A Field Gun, a Fox &amp; <em>London in Full Autumn</em></a>
+      <a class="feature-licence" href="https://www.gettyimages.com/detail/2306859499">Licence on Getty Images</a>
+    </figcaption>
+  </figure>
+  <figure class="feature" style="--ratio: 1.498">
+    <a class="feature-photo" href="_posts/algiers-2026.html" tabindex="-1"><img src="images/algiers-2026/5-2278996298.jpg" srcset="images/algiers-2026/5-2278996298-800.jpg 800w, images/algiers-2026/5-2278996298.jpg 1200w" sizes="(max-width: 720px) 100vw, min(100vw - 4rem, 1200px, (100vh - 190px) * 1.498)" alt="A narrow cobblestone alley in the Kasbah of Algiers is flanked by painted rendered walls bearing a large pan-African mural in red, gold and green, the letters partiall" loading="lazy" width="1200" height="801"></a>
+    <figcaption>
+      <span class="feature-place">Algiers · Algeria</span>
+      <a class="feature-title" href="_posts/algiers-2026.html">The Casbah, the Martyrs &amp; <em>a Liver Sandwich</em></a>
+      <a class="feature-licence" href="https://www.gettyimages.com/detail/2278996298">Licence on Getty Images</a>
+    </figcaption>
+  </figure>
+  <figure class="feature" style="--ratio: 1.498">
+    <a class="feature-photo" href="_posts/hastings-secret-old-town-2026.html" tabindex="-1"><img src="images/hastings-secret-old-town-2026/5-2300004342.jpg" srcset="images/hastings-secret-old-town-2026/5-2300004342-800.jpg 800w, images/hastings-secret-old-town-2026/5-2300004342.jpg 1200w" sizes="(max-width: 720px) 100vw, min(100vw - 4rem, 1200px, (100vh - 190px) * 1.498)" alt="The bright blue house stands at the right of a view over the Old Town, a narrow street with a few figures descending at its foot, white, pink and red-brick house" loading="lazy" width="1200" height="801"></a>
+    <figcaption>
+      <span class="feature-place">Hastings Old Town · East Sussex</span>
+      <a class="feature-title" href="_posts/hastings-secret-old-town-2026.html">Shipwreck Houses, Smugglers' Cellars &amp; <em>a Butcher's Legend</em></a>
+      <a class="feature-licence" href="https://www.gettyimages.com/detail/2300004342">Licence on Getty Images</a>
+    </figcaption>
+  </figure>
+  <figure class="feature" style="--ratio: 1.498">
+    <a class="feature-photo" href="_posts/yerevan-2026.html" tabindex="-1"><img src="images/yerevan-2026/1-2308839243.jpg" srcset="images/yerevan-2026/1-2308839243-800.jpg 800w, images/yerevan-2026/1-2308839243.jpg 1200w" sizes="(max-width: 720px) 100vw, min(100vw - 4rem, 1200px, (100vh - 190px) * 1.498)" alt="A sunken plaza of red stone seen from the deep shadow under a concrete and tuff canopy, a figure in a yellow coat by a dry fountain" loading="lazy" width="1200" height="801"></a>
+    <figcaption>
+      <span class="feature-place">Yerevan · Armenia</span>
+      <a class="feature-title" href="_posts/yerevan-2026.html">Pink Stone, Red Flags &amp; <em>Unfinished Stairs</em></a>
+      <a class="feature-licence" href="https://www.gettyimages.com/detail/2308839243">Licence on Getty Images</a>
+    </figcaption>
+  </figure>
+  <figure class="feature" style="--ratio: 1.498">
+    <a class="feature-photo" href="_posts/sevan-dilijan-2026.html" tabindex="-1"><img src="images/sevan-dilijan-2026/1-2309745700.jpg" srcset="images/sevan-dilijan-2026/1-2309745700-800.jpg 800w, images/sevan-dilijan-2026/1-2309745700.jpg 1200w" sizes="(max-width: 720px) 100vw, min(100vw - 4rem, 1200px, (100vh - 190px) * 1.498)" alt="A wicker basket of red pomegranates with a small Armenian flag, snow-dusted hills behind" loading="lazy" width="1200" height="801"></a>
+    <figcaption>
+      <span class="feature-place">Lake Sevan &amp; Dilijan · Armenia</span>
+      <a class="feature-title" href="_posts/sevan-dilijan-2026.html">A High Lake, Black Glass &amp; <em>Monasteries in the Forest</em></a>
+      <a class="feature-licence" href="https://www.gettyimages.com/detail/2309745700">Licence on Getty Images</a>
+    </figcaption>
+  </figure>
+  <figure class="feature" style="--ratio: 1.498">
+    <a class="feature-photo" href="_posts/sydenham-hill-wood-winter-trees-2026.html" tabindex="-1"><img src="images/sydenham-hill-wood-winter-trees-2026/1-2306613903.jpg" srcset="images/sydenham-hill-wood-winter-trees-2026/1-2306613903-800.jpg 800w, images/sydenham-hill-wood-winter-trees-2026/1-2306613903.jpg 1200w" sizes="(max-width: 720px) 100vw, min(100vw - 4rem, 1200px, (100vh - 190px) * 1.498)" alt="A path between wooden fences under a canopy of yellow leaves, two walkers in the distance" loading="lazy" width="1200" height="801"></a>
+    <figcaption>
+      <span class="feature-place">SE London · Sydenham Hill Wood, SE26</span>
+      <a class="feature-title" href="_posts/sydenham-hill-wood-winter-trees-2026.html">Reading the Wood <em>Without Leaves</em></a>
+      <a class="feature-licence" href="https://www.gettyimages.com/detail/2306613903">Licence on Getty Images</a>
+    </figcaption>
+  </figure>
+</section>
+
+<h2 class="walks-head" id="walks">All walks</h2>
 
 <div class="page-wrap">
 
@@ -939,6 +1037,16 @@
   // filters start collapsed on phones
   if (window.matchMedia('(max-width: 720px)').matches) document.getElementById('filters').open = false;
   update();
+
+  // fade in each featured photo below the first as it is scrolled to
+  if ('IntersectionObserver' in window) {
+    const features = Array.from(document.querySelectorAll('.feature'));
+    const seen = new IntersectionObserver(entries => entries.forEach(en => {
+      if (en.isIntersecting) { en.target.classList.add('shown'); seen.unobserve(en.target); }
+    }), { rootMargin: '0px 0px -12% 0px' });
+    features.forEach((f, i) => i ? seen.observe(f) : f.classList.add('shown'));
+    document.documentElement.classList.add('fade');
+  }
 </script>
 </body>
 </html>

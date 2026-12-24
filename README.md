@@ -117,6 +117,10 @@ The build also writes a `photo-licences` JSON-LD block (schema.org `ImageObject`
 
 The homepage card shows the post's first photo. If `images/<slug>/card.jpg` exists (960×640), it is used instead, which keeps the homepage light. Photos and card thumbnails ignore right-click, drag and long-press, which deters casual saving but cannot prevent screenshots.
 
+## Homepage photographs
+
+The homepage opens with large photographs that fade in on scrolling, followed by the full list of walks. They are the covers of the posts named in `_data/homepage.json`, in that order. To change them, edit that list of post names; six to eight works best. Choose posts whose cover has a star or a purple label in Lightroom. The first one is also the homepage's share picture.
+
 ## Seen in
 
 `seen-in.html` shows a selection of places where the photographs have been published. It is **generated** from `_data/seen-in.json`; the layout is in `.github/templates/seen-in.html`. To add a use, put the picture in `images/seen-in/` (any size) and add one entry to `uses`, where it should appear on the page:

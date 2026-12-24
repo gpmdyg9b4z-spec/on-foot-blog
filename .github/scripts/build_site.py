@@ -4,7 +4,8 @@ Build the site from the posts.
 
 Each post carries a <script type="application/json" id="walk-meta"> block with its
 date, place, themes, series and card text. From those this script:
-  1. writes index.html from .github/templates/index.html (cards, filters, counts);
+  1. writes index.html from .github/templates/index.html (featured photos from
+     _data/homepage.json, cards, filters, counts);
   2. writes a "More walks" block (previous/next and related walks) at the foot of each post;
   3. makes sure each post has the shared stylesheet, nav bar and meta tags;
   4. writes seen-in.html from _data/seen-in.json and .github/templates/seen-in.html.
@@ -27,6 +28,7 @@ from onfoot import (DEFAULT_KIND, GETTY_LICENCE, KINDS, PHOTOGRAPHER, PLACE_GROU
                     finalise_post, label, read_walk_meta, set_photo_licences)
 
 TEMPLATE = ".github/templates/index.html"
+HOMEPAGE = "_data/homepage.json"
 SEEN_IN = "_data/seen-in.json"
 SEEN_TEMPLATE = ".github/templates/seen-in.html"
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
@@ -60,6 +62,7 @@ def load_walks():
         meta["slug"] = slug
         meta["kind"] = meta.get("kind") or DEFAULT_KIND
         meta["lead_photo"] = lead_photo(slug, page)
+        meta["cover"] = cover_figure(page)
         photos, linked = page.count('<figure class="photo'), page.count('class="photo-licence"')
         if photos > linked:
             unlinked.append((slug, photos - linked, photos))
@@ -80,6 +83,15 @@ def lead_photo(slug, page):
         return None
     card = f"images/{slug}/card.jpg"
     return (card if os.path.exists(card) else m.group(1)), m.group(2)
+
+
+def cover_figure(page):
+    """The post's first photo at full size, for the homepage: src, alt and Getty ID ("" if it has none)."""
+    m = re.search(r'<figure class="photo[^"]*"([^>]*)>\s*<img src="\.\./(images/[^"]+)"[^>]*? alt="([^"]*)"', page)
+    if not m:
+        return None
+    getty = re.search(r'data-getty="(\d+)"', m.group(1))
+    return {"src": m.group(2), "alt": m.group(3), "getty": getty.group(1) if getty else ""}
 
 
 def fmt_date(iso):
@@ -105,6 +117,52 @@ def card_html(w):
           <div class="post-meta">{tags}<span class="read-link">Read &rarr;</span></div>
         </div>
       </a>'''
+
+
+def featured_html(walks):
+    """The large photographs at the top of the homepage: the cover of each post named in _data/homepage.json."""
+    by_slug = {w["slug"]: w for w in walks}
+    figs = []
+    for slug in json.load(open(HOMEPAGE, encoding="utf-8"))["featured"]:
+        w = by_slug.get(slug)
+        c = w and w["cover"]
+        if not c or not os.path.exists(c["src"]):
+            warnings.append(f"{slug}: named in {HOMEPAGE} but has no post or no cover photo; left out.")
+            continue
+        width, height = dims(c["src"])
+        ratio = round(width / height, 3)
+        small = c["src"][:-4] + "-800.jpg"
+        srcset = ""
+        if os.path.exists(small):
+            srcset = (f' srcset="{small} {dims(small)[0]}w, {c["src"]} {width}w"'
+                      f' sizes="(max-width: 720px) 100vw, min(100vw - 4rem, 1200px, (100vh - 190px) * {ratio})"')
+        first = not figs
+        url = f"_posts/{slug}.html"
+        licence = (f'\n      <a class="feature-licence" href="https://www.gettyimages.com/detail/{c["getty"]}">Licence on Getty Images</a>'
+                   if c["getty"] else "")
+        figs.append(f'''  <figure class="feature" style="--ratio: {ratio}">
+    <a class="feature-photo" href="{url}" tabindex="-1"><img src="{c["src"]}"{srcset} alt="{c["alt"]}" {'fetchpriority="high"' if first else 'loading="lazy"'} width="{width}" height="{height}"></a>
+    <figcaption>
+      <span class="feature-place">{e(w.get("location_label"))}</span>
+      <a class="feature-title" href="{url}">{w["title_html"]}</a>{licence}
+    </figcaption>
+  </figure>''')
+    if not figs:
+        return ""
+    return '<section class="features" aria-label="Featured photographs">\n' + "\n".join(figs) + "\n</section>\n"
+
+
+def og_image(walks):
+    """Share picture for the homepage: the first featured photo."""
+    by_slug = {w["slug"]: w for w in walks}
+    for slug in json.load(open(HOMEPAGE, encoding="utf-8"))["featured"]:
+        c = by_slug.get(slug, {}).get("cover")
+        if c and os.path.exists(c["src"]):
+            w, h = dims(c["src"])
+            return (f'<meta property="og:image" content="{SITE_URL}/{c["src"]}">\n'
+                    f'<meta property="og:image:width" content="{w}">\n<meta property="og:image:height" content="{h}">\n'
+                    f'<meta property="og:image:alt" content="{c["alt"]}">\n')
+    return ""
 
 
 def button(filter_, value, text, n, active=False):
@@ -189,7 +247,7 @@ def walk_links_html(i, walks):
         parts.append('  <nav class="walk-pn">' + "".join(pn) + "</nav>")
     if rel:
         parts.append('  <div class="walk-related">' + "".join(link(o, "Related") for o in rel) + "</div>")
-    parts += ['  <a class="walk-index" href="../index.html">All walks &rarr;</a>', "</aside>",
+    parts += ['  <a class="walk-index" href="../index.html#walks">All walks &rarr;</a>', "</aside>",
               "<!-- /walk-links -->"]
     return "\n".join(parts) + "\n"
 
@@ -302,6 +360,8 @@ def main():
 
     tpl = open(TEMPLATE, encoding="utf-8").read()
     index = (tpl.replace("{{SITE_URL}}", SITE_URL)
+                .replace("{{OG_IMAGE}}", og_image(walks))
+                .replace("{{FEATURED}}", featured_html(walks))
                 .replace("{{FILTERS}}", filters_html(walks))
                 .replace("{{CARDS}}", "\n\n".join(card_html(w) for w in walks))
                 .replace("{{COUNT}}", str(len(walks))))

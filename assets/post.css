@@ -44,6 +44,9 @@ blockquote cite { display: block; font-style: normal; font-family: 'Overpass Mon
 .divider { text-align: center; color: var(--gold); font-size: 1.2rem; letter-spacing: 0.8em; margin: 2rem 0; }
 footer { background: var(--ink); color: var(--meta-on-ink); text-align: center; padding: 2.5rem; font-family: 'Overpass Mono', monospace; font-size: 0.72rem; line-height: 1.9; letter-spacing: 0.2em; }
 footer span { color: var(--gold); }
+footer a { color: inherit; text-underline-offset: 0.2em; }
+footer a:hover { color: var(--gold); }
+.footer-links { margin-top: 1.2rem; }
 html { color-scheme: light; background: var(--paper); }
 @media (max-width: 600px) {
   header { padding: 3rem 1.5rem 2.5rem; }

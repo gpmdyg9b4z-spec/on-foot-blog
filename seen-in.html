@@ -19,17 +19,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Overpass+Mono:wght@300;400&display=swap" rel="stylesheet">
 <style>
   :root {
-    --ink: #141218; --paper: #f4f0e6; --aged: #e6dcc8;
+    --ink: #141218; --paper: #fbfaf7; --aged: #e6dcc8;
     --sepia: #7a6045; --crimson: #8c1f28; --gold: #a8832a; --ash: #635c52;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body { background: var(--paper); color: var(--ink); font-family: 'EB Garamond', Georgia, serif; font-size: 18px; line-height: 1.8; }
-  header { background: var(--ink); color: var(--paper); padding: 3rem 2rem 2.5rem; text-align: center; }
-  header p { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; font-weight: 300; line-height: 1.8; }
-  header em { font-style: italic; color: var(--gold); }
-  nav { background: #1e1a16; padding: 0.6rem 2rem; display: flex; flex-wrap: wrap; gap: 0.3rem 1.5rem; font-family: 'Overpass Mono', monospace; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; }
-  nav a { color: #a39a88; text-decoration: none; }
-  nav a:hover { color: var(--gold); }
   main { max-width: 1040px; margin: 0 auto; padding: 3.5rem 2rem 5rem; }
   h1 { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 300; line-height: 1.3; color: var(--crimson); margin-bottom: 1.2rem; }
   .intro { max-width: 640px; margin-bottom: 1.2rem; color: #3a2e22; }
@@ -49,10 +43,6 @@
   .links a:hover { color: var(--sepia); text-decoration: underline; }
   figcaption .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .links a { position: relative; }
-  footer { background: var(--ink); color: #a39a88; text-align: center; padding: 2rem; font-family: 'Overpass Mono', monospace; font-size: 0.72rem; letter-spacing: 0.1em; }
-  footer span { color: var(--gold); }
-  footer a { color: inherit; text-underline-offset: 0.2em; }
-  footer a:hover { color: var(--gold); }
   @media (max-width: 760px) {
     main { padding: 2.5rem 1.5rem 4rem; }
     .uses { columns: 1; }
@@ -294,16 +284,10 @@
  ]
 }
 </script>
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-<header>
-  <p>On <em>Foot</em></p>
-</header>
-<nav>
-  <a href="index.html">Home</a>
-  <a href="seen-in.html">Seen in</a>
-  <a href="about.html">About</a>
-</nav>
+<div class="site-bar"><div class="site-name"><a href="index.html">On <em>Foot</em></a></div><nav class="site-links" aria-label="Site"><a href="seen-in.html" aria-current="page">Seen in</a><a href="about.html">About</a></nav></div>
 <main>
   <h1>Seen in</h1>
   <p class="intro">I photograph for Getty Images, and publications license the pictures from there. These are some of the places I have found them, each with my name in the credit. It is a selection, not a full list, and the publications have no connection with this site.</p>
@@ -518,6 +502,6 @@
   </figure>
   </div>
 </main>
-<footer><span>On Foot</span> &mdash; Photographs and the stories behind them, found on foot &mdash; Est. 2026 &mdash; <a href="https://www.instagram.com/sergioamiti/">Instagram</a></footer>
+<footer><div class="site-foot">Photographs and the stories behind them, found on foot · Est. 2026 · <a href="https://www.instagram.com/sergioamiti/">Instagram</a></div></footer>
 </body>
 </html>

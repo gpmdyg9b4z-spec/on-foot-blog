@@ -38,6 +38,8 @@ Labels for these codes live in `.github/scripts/onfoot.py`; a new code works str
 
 **Or push your notes** to `_notes/<slug>.txt`. The Action sends it to Claude, which writes the post (using the newest post as its template), the data block, and a metadata sidecar in `_data/<slug>.json` for Getty captioning; then it rebuilds the site. To regenerate a post, run the workflow manually from the **Actions** tab with its slug.
 
+**Removing a post:** GitHub Pages has no server redirects here, so replace the file in `_posts/` with a small page that forwards readers (copy `_posts/british-library-2023.html` and change the two addresses). The build leaves such pages out of the homepage, the links, the feed and the sitemap. Delete the post's folder in `images/` and its file in `_data/`, if it has one.
+
 To build locally: `python .github/scripts/build_site.py` from the repo root.
 
 Photos need no local step: on push, the Action runs `.github/scripts/make_variants.py`, which shrinks each photo to 1200px on the long edge (the largest size the site serves, so nothing on the blog is worth taking instead of licensing), writes an 800px copy next to it and adds `srcset`, so phones download the smaller one. You can still run it locally (Pillow, or macOS `sips`) before building.

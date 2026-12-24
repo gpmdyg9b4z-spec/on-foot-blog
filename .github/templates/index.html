@@ -14,28 +14,47 @@
 <meta property="og:description" content="A personal record of guided walking tours in London and further afield — what the guide said, what was noticed, and what lingered.">
 <meta property="og:url" content="{{SITE_URL}}/">
 <meta property="og:locale" content="en_GB">
-<meta name="twitter:card" content="summary">
+{{OG_IMAGE}}<meta name="twitter:card" content="summary_large_image">
 <!-- GENERATED FILE: edit .github/templates/index.html and run .github/scripts/build_site.py -->
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Overpass+Mono:wght@300;400&display=swap" rel="stylesheet">
 <style>
-  :root { --ink: #141218; --paper: #f4f0e6; --aged: #e6dcc8; --sepia: #7a6045; --crimson: #8c1f28; --gold: #a8832a; --gold-ink: #7d5f17; --ash: #635c52; --meta-on-ink: #a39a88; --rule: #cfc3ab; }
+  :root { --ink: #141218; --paper: #fbfaf7; --aged: #f5f2ea; --sepia: #7a6045; --crimson: #8c1f28; --gold: #a8832a; --gold-ink: #7d5f17; --ash: #635c52; --meta-on-ink: #a39a88; --rule: #ddd6c6; }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { color-scheme: light; background: var(--paper); }
   body { background: var(--paper); color: var(--ink); font-family: 'EB Garamond', Georgia, serif; font-size: 18px; line-height: 1.8; }
-  body::before { content: ''; position: fixed; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E"); pointer-events: none; z-index: 100; }
   .mono { font-family: 'Overpass Mono', monospace; text-transform: uppercase; }
 
   /* ── Header ── */
-  header { background: var(--ink); color: var(--paper); padding: 1.4rem 2rem; display: flex; align-items: baseline; gap: 1.5rem; position: sticky; top: 0; z-index: 200; }
+  header { background: var(--paper); color: var(--ink); border-bottom: 1px solid var(--rule); height: 60px; padding: 0 2rem; display: flex; align-items: center; gap: 1.5rem; position: sticky; top: 0; z-index: 200; }
   .site-name { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 300; line-height: 1; white-space: nowrap; }
-  .site-name em { font-style: italic; color: var(--gold); }
-  .site-tagline { font-style: italic; font-size: 0.95rem; color: var(--meta-on-ink); display: none; }
+  .site-name em { font-style: italic; color: var(--crimson); }
+  .site-tagline { font-style: italic; font-size: 0.95rem; color: var(--ash); display: none; }
   .site-links { margin-left: auto; display: flex; gap: 1.5rem; align-self: center; }
-  .site-links a { font-family: 'Overpass Mono', monospace; font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--meta-on-ink); text-decoration: none; }
-  .site-links a:hover { color: var(--gold); }
+  .site-links a { font-family: 'Overpass Mono', monospace; font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ash); text-decoration: none; white-space: nowrap; }
+  .site-links a:hover { color: var(--crimson); }
+
+  /* ── Featured photographs ── */
+  .features { padding: 2.5rem 2rem 1rem; }
+  .feature { width: min(100%, 1200px, calc((100vh - 190px) * var(--ratio))); min-width: min(100%, 640px); margin: 0 auto 6.5rem; }
+  .feature-photo { display: block; }
+  .feature img { display: block; width: 100%; height: auto; background: var(--rule); }
+  /* photo-guard */ .feature img { pointer-events: none; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-user-drag: none; }
+  .feature figcaption { display: grid; grid-template-columns: 1fr auto; gap: 0 2rem; align-items: baseline; padding-top: 0.9rem; }
+  .feature-place { grid-column: 1 / -1; font-family: 'Overpass Mono', monospace; font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--crimson); }
+  .feature-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 300; line-height: 1.2; color: var(--ink); text-decoration: none; }
+  .feature-title em { font-style: italic; color: var(--crimson); }
+  .feature-title:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+  .feature-licence { font-size: 0.9rem; color: var(--ash); text-underline-offset: 0.2em; }
+  .feature-licence:hover { color: var(--crimson); }
+  /* photos fade in as they are scrolled to; without JavaScript they are simply there */
+  .fade .feature { opacity: 0; transform: translateY(28px); transition: opacity 0.9s ease, transform 0.9s ease; }
+  .fade .feature.shown, .fade .feature:focus-within { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .fade .feature { opacity: 1; transform: none; transition: none; } }
+  @media print { .fade .feature { opacity: 1; transform: none; } }
+  .walks-head { max-width: 1200px; margin: 0 auto; padding: 1.5rem 2rem 1.2rem; font-family: 'Cormorant Garamond', serif; font-size: 2.1rem; font-weight: 300; line-height: 1.2; scroll-margin-top: 60px; }
 
   /* ── Layout ── */
-  .page-wrap { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 240px 1fr; min-height: calc(100vh - 60px); }
+  .page-wrap { max-width: 1200px; margin: 0 auto; border-top: 1px solid var(--rule); display: grid; grid-template-columns: 240px 1fr; min-height: calc(100vh - 60px); }
 
   /* ── Sidebar ── */
   .sidebar { background: var(--aged); border-right: 1px solid var(--rule); padding: 1.8rem 1.4rem; position: sticky; top: 60px; height: calc(100vh - 60px); overflow-y: auto; }
@@ -88,7 +107,13 @@
 
   /* ── Mobile ── */
   @media (max-width: 720px) {
-    header { padding: 1.1rem 1rem; }
+    header { padding: 0 1rem; gap: 1rem; }
+    .site-links { gap: 1rem; }
+    .site-links a { letter-spacing: 0.1em; }
+    .features { padding: 0 0 0.5rem; }
+    .feature { width: 100%; margin-bottom: 3.5rem; }
+    .feature figcaption { grid-template-columns: 1fr; padding: 0.8rem 1rem 0; }
+    .walks-head { padding: 1rem 1rem 0.9rem; }
     .page-wrap { grid-template-columns: 1fr; }
     .sidebar { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--rule); padding: 0.9rem 1rem; }
     .filters > summary { display: block; cursor: pointer; font-family: 'Overpass Mono', monospace; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink); padding: 0.3rem 0; }
@@ -111,8 +136,11 @@
 <header>
   <div class="site-name">On <em>Foot</em></div>
   <div class="site-tagline">Notes from the street, the square and the river's edge</div>
-  <nav class="site-links"><a href="seen-in.html">Seen in</a> <a href="about.html">About</a></nav>
+  <nav class="site-links"><a href="#walks">All walks</a> <a href="seen-in.html">Seen in</a> <a href="about.html">About</a></nav>
 </header>
+
+{{FEATURED}}
+<h2 class="walks-head" id="walks">All walks</h2>
 
 <div class="page-wrap">
 
@@ -199,6 +227,16 @@
   // filters start collapsed on phones
   if (window.matchMedia('(max-width: 720px)').matches) document.getElementById('filters').open = false;
   update();
+
+  // fade in each featured photo below the first as it is scrolled to
+  if ('IntersectionObserver' in window) {
+    const features = Array.from(document.querySelectorAll('.feature'));
+    const seen = new IntersectionObserver(entries => entries.forEach(en => {
+      if (en.isIntersecting) { en.target.classList.add('shown'); seen.unobserve(en.target); }
+    }), { rootMargin: '0px 0px -12% 0px' });
+    features.forEach((f, i) => i ? seen.observe(f) : f.classList.add('shown'));
+    document.documentElement.classList.add('fade');
+  }
 </script>
 </body>
 </html>

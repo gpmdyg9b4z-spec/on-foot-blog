@@ -7,7 +7,7 @@ Writes:
   _data/<slug>.json    metadata sidecar (Getty captioning/keywording context)
 
 The post gets a walk-meta block (date, place, themes, series, card text) that
-build_site.py uses for the homepage, filters and "More walks" links.
+build_site.py uses for the homepage, filters and "More from On Foot" links.
 
 Environment: ANTHROPIC_API_KEY, NOTES_PATH, SLUG.
 """
@@ -67,7 +67,7 @@ def call(system: str, user: str, effort: str) -> str:
 
 # ─── 1. The post ────────────────────────────────────────────────────────────
 
-POST_SYSTEM = f"""You write posts for "On Foot — Walking Tour Notes", a personal blog of guided walking tours, written up from the author's notes.
+POST_SYSTEM = f"""You write posts for the walks archive of "On Foot", a photographer's blog. Each post is one guided walk, written up from the author's notes.
 
 Given raw notes from a walk, produce one complete HTML page that matches the house template below exactly in structure, class names and tone.
 

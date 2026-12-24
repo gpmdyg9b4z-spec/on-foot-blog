@@ -4,20 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light">
-<title>On Foot — Walking Tour Notes</title>
-<meta name="description" content="A personal record of guided walking tours in London and further afield — what the guide said, what was noticed, and what lingered.">
+<title>On Foot — Photographs and the Stories Behind Them</title>
+<meta name="description" content="Photographs by Sergio Amiti, a London-based editorial photographer, and the stories behind them, with an archive of notes from guided walks.">
 <link rel="canonical" href="https://gpmdyg9b4z-spec.github.io/on-foot-blog/">
-<link rel="alternate" type="application/rss+xml" title="On Foot — Walking Tour Notes" href="https://gpmdyg9b4z-spec.github.io/on-foot-blog/feed.xml">
-<meta property="og:site_name" content="On Foot — Walking Tour Notes">
+<link rel="alternate" type="application/rss+xml" title="On Foot — Photographs and the Stories Behind Them" href="https://gpmdyg9b4z-spec.github.io/on-foot-blog/feed.xml">
+<meta property="og:site_name" content="On Foot">
 <meta property="og:type" content="website">
-<meta property="og:title" content="On Foot — Walking Tour Notes">
-<meta property="og:description" content="A personal record of guided walking tours in London and further afield — what the guide said, what was noticed, and what lingered.">
+<meta property="og:title" content="On Foot — Photographs and the Stories Behind Them">
+<meta property="og:description" content="Photographs by Sergio Amiti, a London-based editorial photographer, and the stories behind them, with an archive of notes from guided walks.">
 <meta property="og:url" content="https://gpmdyg9b4z-spec.github.io/on-foot-blog/">
 <meta property="og:locale" content="en_GB">
-<meta property="og:image" content="https://gpmdyg9b4z-spec.github.io/on-foot-blog/images/green-park-brick-lane-2026/1-2306310066.jpg">
+<meta property="og:image" content="https://gpmdyg9b4z-spec.github.io/on-foot-blog/images/la-catrina-columbia-road-2026/1-2306311614.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="801">
-<meta property="og:image:alt" content="A woman with her face painted as a white and black sugar skull, wearing a tall crown of pink and red roses and black lace, in front of trees in bright yellow leaf">
+<meta property="og:image:alt" content="A woman with her face painted as a jewelled sugar skull looks straight at the camera, wearing a tall pointed headdress of coloured beads and pink flowers, against yellow leaves">
 <meta name="twitter:card" content="summary_large_image">
 <!-- GENERATED FILE: edit .github/templates/index.html and run .github/scripts/build_site.py -->
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Overpass+Mono:wght@300;400&display=swap" rel="stylesheet">
@@ -55,7 +55,10 @@
   .fade .feature.shown, .fade .feature:focus-within { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) { .fade .feature { opacity: 1; transform: none; transition: none; } }
   @media print { .fade .feature { opacity: 1; transform: none; } }
-  .walks-head { max-width: 1200px; margin: 0 auto; padding: 1.5rem 2rem 1.2rem; font-family: 'Cormorant Garamond', serif; font-size: 2.1rem; font-weight: 300; line-height: 1.2; scroll-margin-top: 60px; }
+  .group { scroll-margin-top: 80px; margin-bottom: 4rem; }
+  .group[hidden] { display: none; }
+  .group-head { font-family: 'Cormorant Garamond', serif; font-size: 2.1rem; font-weight: 300; line-height: 1.2; }
+  .group-note { font-style: italic; color: var(--ash); margin-bottom: 1.2rem; }
 
   /* ── Layout ── */
   .page-wrap { max-width: 1200px; margin: 0 auto; border-top: 1px solid var(--rule); display: grid; grid-template-columns: 240px 1fr; min-height: calc(100vh - 60px); }
@@ -108,16 +111,17 @@
 
   footer { background: var(--ink); color: var(--meta-on-ink); text-align: center; padding: 2rem; font-family: 'Overpass Mono', monospace; font-size: 0.68rem; letter-spacing: 0.18em; }
   footer span { color: var(--gold); }
+  footer a { color: inherit; text-underline-offset: 0.2em; }
+  footer a:hover { color: var(--gold); }
 
   /* ── Mobile ── */
   @media (max-width: 720px) {
     header { padding: 0 1rem; gap: 1rem; }
-    .site-links { gap: 1rem; }
-    .site-links a { letter-spacing: 0.1em; }
+    .site-links { gap: 0.8rem; }
+    .site-links a { letter-spacing: 0.04em; }
     .features { padding: 0 0 0.5rem; }
     .feature { width: 100%; margin-bottom: 3.5rem; }
     .feature figcaption { grid-template-columns: 1fr; padding: 0.8rem 1rem 0; }
-    .walks-head { padding: 1rem 1rem 0.9rem; }
     .page-wrap { grid-template-columns: 1fr; }
     .sidebar { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--rule); padding: 0.9rem 1rem; }
     .filters > summary { display: block; cursor: pointer; font-family: 'Overpass Mono', monospace; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink); padding: 0.3rem 0; }
@@ -139,25 +143,41 @@
 
 <header>
   <div class="site-name">On <em>Foot</em></div>
-  <div class="site-tagline">Notes from the street, the square and the river's edge</div>
-  <nav class="site-links"><a href="#walks">All walks</a> <a href="seen-in.html">Seen in</a> <a href="about.html">About</a></nav>
+  <div class="site-tagline">Photographs and the stories behind them, found on foot</div>
+  <nav class="site-links"><a href="#stories">Stories</a> <a href="#walks">Walks</a> <a href="seen-in.html">Seen in</a> <a href="about.html">About</a></nav>
 </header>
 
 <section class="features" aria-label="Featured photographs">
   <figure class="feature" style="--ratio: 1.498">
-    <a class="feature-photo" href="_posts/green-park-brick-lane-2026.html" tabindex="-1"><img src="images/green-park-brick-lane-2026/1-2306310066.jpg" srcset="images/green-park-brick-lane-2026/1-2306310066-800.jpg 800w, images/green-park-brick-lane-2026/1-2306310066.jpg 1200w" sizes="(max-width: 720px) 100vw, min(100vw - 4rem, 1200px, (100vh - 190px) * 1.498)" alt="A woman with her face painted as a white and black sugar skull, wearing a tall crown of pink and red roses and black lace, in front of trees in bright yellow leaf" fetchpriority="high" width="1200" height="801"></a>
+    <a class="feature-photo" href="_posts/la-catrina-columbia-road-2026.html" tabindex="-1"><img src="images/la-catrina-columbia-road-2026/1-2306311614.jpg" srcset="images/la-catrina-columbia-road-2026/1-2306311614-800.jpg 800w, images/la-catrina-columbia-road-2026/1-2306311614.jpg 1200w" sizes="(max-width: 720px) 100vw, min(100vw - 4rem, 1200px, (100vh - 190px) * 1.498)" alt="A woman with her face painted as a jewelled sugar skull looks straight at the camera, wearing a tall pointed headdress of coloured beads and pink flowers, against yellow leaves" fetchpriority="high" width="1200" height="801"></a>
     <figcaption>
-      <span class="feature-place">Green Park to Brick Lane · Clerkenwell &amp; Columbia Road</span>
-      <a class="feature-title" href="_posts/green-park-brick-lane-2026.html">A Lotus, a Phone Box &amp; <em>the Day of the Dead</em></a>
-      <a class="feature-licence" href="https://www.gettyimages.com/detail/2306310066">Licence on Getty Images</a>
+      <span class="feature-place">Columbia Road · Bethnal Green</span>
+      <a class="feature-title" href="_posts/la-catrina-columbia-road-2026.html">The Skeleton Lady Who Began as <em>a Joke</em></a>
+      <a class="feature-licence" href="https://www.gettyimages.com/detail/2306311614">Licence on Getty Images</a>
     </figcaption>
   </figure>
-  <figure class="feature" style="--ratio: 2.913">
-    <a class="feature-photo" href="_posts/komodo-national-park-2026.html" tabindex="-1"><img src="images/komodo-national-park-2026/3-2301924110.jpg" srcset="images/komodo-national-park-2026/3-2301924110-800.jpg 800w, images/komodo-national-park-2026/3-2301924110.jpg 1200w" sizes="(max-width: 720px) 100vw, min(100vw - 4rem, 1200px, (100vh - 190px) * 2.913)" alt="Panoramic view from the summit viewpoint on Padar Island, looking across dry brown ridges and rocky headlands to a white sand bay, a dark pebble be" loading="lazy" width="1200" height="412"></a>
+  <figure class="feature" style="--ratio: 1.498">
+    <a class="feature-photo" href="_posts/kathmandu-monkey-temple-2027.html" tabindex="-1"><img src="images/kathmandu-monkey-temple-2027/1-1750225511.jpg" srcset="images/kathmandu-monkey-temple-2027/1-1750225511-800.jpg 800w, images/kathmandu-monkey-temple-2027/1-1750225511.jpg 1200w" sizes="(max-width: 720px) 100vw, min(100vw - 4rem, 1200px, (100vh - 190px) * 1.498)" alt="A grey-brown monkey feels along the ledge of a stone shrine while a baby climbs over the carvings behind it, below three dark Buddhist figures with red powder on their heads" loading="lazy" width="1200" height="801"></a>
+    <figcaption>
+      <span class="feature-place">Swayambhunath · Kathmandu, Nepal</span>
+      <a class="feature-title" href="_posts/kathmandu-monkey-temple-2027.html">Why Do 450 Monkeys Live on <em>a Hill for 50?</em></a>
+      <a class="feature-licence" href="https://www.gettyimages.com/detail/1750225511">Licence on Getty Images</a>
+    </figcaption>
+  </figure>
+  <figure class="feature" style="--ratio: 1.498">
+    <a class="feature-photo" href="_posts/komodo-national-park-2026.html" tabindex="-1"><img src="images/komodo-national-park-2026/4-2301973790.jpg" srcset="images/komodo-national-park-2026/4-2301973790-800.jpg 800w, images/komodo-national-park-2026/4-2301973790.jpg 1200w" sizes="(max-width: 720px) 100vw, min(100vw - 4rem, 1200px, (100vh - 190px) * 1.498)" alt="A Komodo dragon walks to the left over fallen leaves with its long forked tongue out, almost touching the ground" loading="lazy" width="1200" height="801"></a>
     <figcaption>
       <span class="feature-place">Komodo National Park · Indonesia</span>
       <a class="feature-title" href="_posts/komodo-national-park-2026.html">The Largest Lizard on Earth <em>and the Myth in Its Bite</em></a>
-      <a class="feature-licence" href="https://www.gettyimages.com/detail/2301924110">Licence on Getty Images</a>
+      <a class="feature-licence" href="https://www.gettyimages.com/detail/2301973790">Licence on Getty Images</a>
+    </figcaption>
+  </figure>
+  <figure class="feature" style="--ratio: 1.498">
+    <a class="feature-photo" href="_posts/london-parakeets-hendrix-2027.html" tabindex="-1"><img src="images/london-parakeets-hendrix-2027/1-1146096821.jpg" srcset="images/london-parakeets-hendrix-2027/1-1146096821-800.jpg 800w, images/london-parakeets-hendrix-2027/1-1146096821.jpg 1200w" sizes="(max-width: 720px) 100vw, min(100vw - 4rem, 1200px, (100vh - 190px) * 1.498)" alt="Two bright green parakeets lock red beaks above a hand full of seed, one with its wings spread, against a blurred green park" loading="lazy" width="1200" height="801"></a>
+    <figcaption>
+      <span class="feature-place">Hyde Park · Westminster</span>
+      <a class="feature-title" href="_posts/london-parakeets-hendrix-2027.html">Did Jimi Hendrix Give London <em>Its Parakeets?</em></a>
+      <a class="feature-licence" href="https://www.gettyimages.com/detail/1146096821">Licence on Getty Images</a>
     </figcaption>
   </figure>
   <figure class="feature" style="--ratio: 1.498">
@@ -169,27 +189,19 @@
     </figcaption>
   </figure>
   <figure class="feature" style="--ratio: 1.498">
+    <a class="feature-photo" href="_posts/st-james-park-pelicans-2026.html" tabindex="-1"><img src="images/st-james-park-pelicans-2026/1-2293309354.jpg" srcset="images/st-james-park-pelicans-2026/1-2293309354-800.jpg 800w, images/st-james-park-pelicans-2026/1-2293309354.jpg 1200w" sizes="(max-width: 720px) 100vw, min(100vw - 4rem, 1200px, (100vh - 190px) * 1.498)" alt="A dark brown young pelican swims ahead of a white adult pelican, both mirrored in rippled green water" loading="lazy" width="1200" height="801"></a>
+    <figcaption>
+      <span class="feature-place">St James&#x27;s Park · Westminster</span>
+      <a class="feature-title" href="_posts/st-james-park-pelicans-2026.html">Why Did London's Pelicans Take <em>360 Years to Breed?</em></a>
+      <a class="feature-licence" href="https://www.gettyimages.com/detail/2293309354">Licence on Getty Images</a>
+    </figcaption>
+  </figure>
+  <figure class="feature" style="--ratio: 1.498">
     <a class="feature-photo" href="_posts/algiers-2026.html" tabindex="-1"><img src="images/algiers-2026/5-2278996298.jpg" srcset="images/algiers-2026/5-2278996298-800.jpg 800w, images/algiers-2026/5-2278996298.jpg 1200w" sizes="(max-width: 720px) 100vw, min(100vw - 4rem, 1200px, (100vh - 190px) * 1.498)" alt="A narrow cobblestone alley in the Kasbah of Algiers is flanked by painted rendered walls bearing a large pan-African mural in red, gold and green, the letters partiall" loading="lazy" width="1200" height="801"></a>
     <figcaption>
       <span class="feature-place">Algiers · Algeria</span>
       <a class="feature-title" href="_posts/algiers-2026.html">The Casbah, the Martyrs &amp; <em>a Liver Sandwich</em></a>
       <a class="feature-licence" href="https://www.gettyimages.com/detail/2278996298">Licence on Getty Images</a>
-    </figcaption>
-  </figure>
-  <figure class="feature" style="--ratio: 1.498">
-    <a class="feature-photo" href="_posts/hastings-secret-old-town-2026.html" tabindex="-1"><img src="images/hastings-secret-old-town-2026/4-2300003772.jpg" srcset="images/hastings-secret-old-town-2026/4-2300003772-800.jpg 800w, images/hastings-secret-old-town-2026/4-2300003772.jpg 1200w" sizes="(max-width: 720px) 100vw, min(100vw - 4rem, 1200px, (100vh - 190px) * 1.498)" alt="A walker in a white sun hat, with a black backpack, on a slope of dry golden grass above Hastings Old Town, the pier and the sea beyond" loading="lazy" width="1200" height="801"></a>
-    <figcaption>
-      <span class="feature-place">Hastings Old Town · East Sussex</span>
-      <a class="feature-title" href="_posts/hastings-secret-old-town-2026.html">Shipwreck Houses, Smugglers' Cellars &amp; <em>a Butcher's Legend</em></a>
-      <a class="feature-licence" href="https://www.gettyimages.com/detail/2300003772">Licence on Getty Images</a>
-    </figcaption>
-  </figure>
-  <figure class="feature" style="--ratio: 1.498">
-    <a class="feature-photo" href="_posts/yerevan-2026.html" tabindex="-1"><img src="images/yerevan-2026/1-2308839243.jpg" srcset="images/yerevan-2026/1-2308839243-800.jpg 800w, images/yerevan-2026/1-2308839243.jpg 1200w" sizes="(max-width: 720px) 100vw, min(100vw - 4rem, 1200px, (100vh - 190px) * 1.498)" alt="A sunken plaza of red stone seen from the deep shadow under a concrete and tuff canopy, a figure in a yellow coat by a dry fountain" loading="lazy" width="1200" height="801"></a>
-    <figcaption>
-      <span class="feature-place">Yerevan · Armenia</span>
-      <a class="feature-title" href="_posts/yerevan-2026.html">Pink Stone, Red Flags &amp; <em>Unfinished Stairs</em></a>
-      <a class="feature-licence" href="https://www.gettyimages.com/detail/2308839243">Licence on Getty Images</a>
     </figcaption>
   </figure>
   <figure class="feature" style="--ratio: 1.498">
@@ -200,49 +212,40 @@
       <a class="feature-licence" href="https://www.gettyimages.com/detail/2309745700">Licence on Getty Images</a>
     </figcaption>
   </figure>
-  <figure class="feature" style="--ratio: 1.498">
-    <a class="feature-photo" href="_posts/sydenham-hill-wood-winter-trees-2026.html" tabindex="-1"><img src="images/sydenham-hill-wood-winter-trees-2026/1-2306613903.jpg" srcset="images/sydenham-hill-wood-winter-trees-2026/1-2306613903-800.jpg 800w, images/sydenham-hill-wood-winter-trees-2026/1-2306613903.jpg 1200w" sizes="(max-width: 720px) 100vw, min(100vw - 4rem, 1200px, (100vh - 190px) * 1.498)" alt="A path between wooden fences under a canopy of yellow leaves, two walkers in the distance" loading="lazy" width="1200" height="801"></a>
-    <figcaption>
-      <span class="feature-place">SE London · Sydenham Hill Wood, SE26</span>
-      <a class="feature-title" href="_posts/sydenham-hill-wood-winter-trees-2026.html">Reading the Wood <em>Without Leaves</em></a>
-      <a class="feature-licence" href="https://www.gettyimages.com/detail/2306613903">Licence on Getty Images</a>
-    </figcaption>
-  </figure>
 </section>
 
-<h2 class="walks-head" id="walks">All walks</h2>
 
 <div class="page-wrap">
 
   <aside class="sidebar">
     <details class="filters" id="filters" open>
-      <summary>Search &amp; filter walks</summary>
+      <summary>Search &amp; filter</summary>
 
       <div class="sidebar-section">
         <label class="sidebar-label" for="search-input">Search</label>
-        <input class="search-input" type="search" id="search-input" placeholder="Place, guide, subject…">
+        <input class="search-input" type="search" id="search-input" placeholder="Place, subject…">
       </div>
 
       <div class="sidebar-section">
         <span class="sidebar-label">Kind</span>
         <div class="filter-buttons">
-          <button class="filter-btn active" data-filter="kind" data-value=""><span>Everything</span><span class="n">52</span></button>
+          <button class="filter-btn active" data-filter="kind" data-value=""><span>Everything</span><span class="n">55</span></button>
           <button class="filter-btn" data-filter="kind" data-value="walk"><span>Guided walks</span><span class="n">47</span></button>
           <button class="filter-btn" data-filter="kind" data-value="self-guided"><span>Self-guided walks</span><span class="n">1</span></button>
           <button class="filter-btn" data-filter="kind" data-value="event"><span>Events</span><span class="n">1</span></button>
-          <button class="filter-btn" data-filter="kind" data-value="essay"><span>Photo essays</span><span class="n">3</span></button>
+          <button class="filter-btn" data-filter="kind" data-value="essay"><span>Photo stories</span><span class="n">6</span></button>
         </div>
       </div>
       <div class="sidebar-section">
         <span class="sidebar-label">Where</span>
         <div class="filter-buttons">
-          <button class="filter-btn active" data-filter="place" data-value=""><span>Everywhere</span><span class="n">52</span></button>
+          <button class="filter-btn active" data-filter="place" data-value=""><span>Everywhere</span><span class="n">55</span></button>
           <span class="filter-sub">London</span>
-          <button class="filter-btn" data-filter="place" data-value="london"><span>All London</span><span class="n">32</span></button>
-          <button class="filter-btn" data-filter="place" data-value="london/central"><span>Central</span><span class="n">12</span></button>
+          <button class="filter-btn" data-filter="place" data-value="london"><span>All London</span><span class="n">34</span></button>
+          <button class="filter-btn" data-filter="place" data-value="london/central"><span>Central</span><span class="n">13</span></button>
           <button class="filter-btn" data-filter="place" data-value="london/n"><span>North</span><span class="n">3</span></button>
           <button class="filter-btn" data-filter="place" data-value="london/nw"><span>North-west</span><span class="n">1</span></button>
-          <button class="filter-btn" data-filter="place" data-value="london/e"><span>East</span><span class="n">3</span></button>
+          <button class="filter-btn" data-filter="place" data-value="london/e"><span>East</span><span class="n">4</span></button>
           <button class="filter-btn" data-filter="place" data-value="london/se"><span>South-east</span><span class="n">2</span></button>
           <button class="filter-btn" data-filter="place" data-value="london/sw"><span>South-west</span><span class="n">7</span></button>
           <button class="filter-btn" data-filter="place" data-value="london/w"><span>West</span><span class="n">4</span></button>
@@ -251,7 +254,7 @@
           <button class="filter-btn" data-filter="place" data-value="uk/sussex"><span>East Sussex</span><span class="n">2</span></button>
           <button class="filter-btn" data-filter="place" data-value="uk/essex"><span>Essex</span><span class="n">1</span></button>
           <span class="filter-sub">Abroad</span>
-          <button class="filter-btn" data-filter="place" data-value="abroad"><span>All abroad</span><span class="n">17</span></button>
+          <button class="filter-btn" data-filter="place" data-value="abroad"><span>All abroad</span><span class="n">18</span></button>
           <button class="filter-btn" data-filter="place" data-value="abroad/algeria"><span>Algeria</span><span class="n">2</span></button>
           <button class="filter-btn" data-filter="place" data-value="abroad/armenia"><span>Armenia</span><span class="n">2</span></button>
           <button class="filter-btn" data-filter="place" data-value="abroad/finland"><span>Finland</span><span class="n">2</span></button>
@@ -259,7 +262,7 @@
           <button class="filter-btn" data-filter="place" data-value="abroad/indonesia"><span>Indonesia</span><span class="n">3</span></button>
           <button class="filter-btn" data-filter="place" data-value="abroad/italy"><span>Italy</span><span class="n">1</span></button>
           <button class="filter-btn" data-filter="place" data-value="abroad/moldova"><span>Moldova</span><span class="n">1</span></button>
-          <button class="filter-btn" data-filter="place" data-value="abroad/nepal"><span>Nepal</span><span class="n">1</span></button>
+          <button class="filter-btn" data-filter="place" data-value="abroad/nepal"><span>Nepal</span><span class="n">2</span></button>
           <button class="filter-btn" data-filter="place" data-value="abroad/poland"><span>Poland</span><span class="n">2</span></button>
           <button class="filter-btn" data-filter="place" data-value="abroad/sweden"><span>Sweden</span><span class="n">1</span></button>
           <button class="filter-btn" data-filter="place" data-value="abroad/tunisia"><span>Tunisia</span><span class="n">1</span></button>
@@ -268,17 +271,17 @@
       <div class="sidebar-section">
         <span class="sidebar-label">Theme</span>
         <div class="filter-buttons">
-          <button class="filter-btn active" data-filter="theme" data-value=""><span>All themes</span><span class="n">52</span></button>
+          <button class="filter-btn active" data-filter="theme" data-value=""><span>All themes</span><span class="n">55</span></button>
           <button class="filter-btn" data-filter="theme" data-value="architecture"><span>Architecture</span><span class="n">20</span></button>
-          <button class="filter-btn" data-filter="theme" data-value="arts"><span>Arts, books &amp; film</span><span class="n">7</span></button>
+          <button class="filter-btn" data-filter="theme" data-value="arts"><span>Arts, books &amp; film</span><span class="n">8</span></button>
           <button class="filter-btn" data-filter="theme" data-value="empire"><span>Empire</span><span class="n">8</span></button>
-          <button class="filter-btn" data-filter="theme" data-value="faith"><span>Faith</span><span class="n">8</span></button>
+          <button class="filter-btn" data-filter="theme" data-value="faith"><span>Faith</span><span class="n">9</span></button>
           <button class="filter-btn" data-filter="theme" data-value="food"><span>Food &amp; drink</span><span class="n">4</span></button>
           <button class="filter-btn" data-filter="theme" data-value="regeneration"><span>Housing &amp; regeneration</span><span class="n">9</span></button>
           <button class="filter-btn" data-filter="theme" data-value="industry"><span>Industry &amp; trade</span><span class="n">5</span></button>
           <button class="filter-btn" data-filter="theme" data-value="medieval"><span>Medieval &amp; Tudor</span><span class="n">7</span></button>
           <button class="filter-btn" data-filter="theme" data-value="migration"><span>Migration</span><span class="n">4</span></button>
-          <button class="filter-btn" data-filter="theme" data-value="nature"><span>Nature &amp; gardens</span><span class="n">8</span></button>
+          <button class="filter-btn" data-filter="theme" data-value="nature"><span>Nature &amp; gardens</span><span class="n">10</span></button>
           <button class="filter-btn" data-filter="theme" data-value="activism"><span>Protest &amp; community</span><span class="n">4</span></button>
           <button class="filter-btn" data-filter="theme" data-value="water"><span>Rivers &amp; coast</span><span class="n">10</span></button>
           <button class="filter-btn" data-filter="theme" data-value="ancient"><span>Roman &amp; ancient</span><span class="n">5</span></button>
@@ -289,7 +292,7 @@
       <div class="sidebar-section">
         <span class="sidebar-label">Organised by</span>
         <div class="filter-buttons">
-          <button class="filter-btn active" data-filter="series" data-value=""><span>Anyone</span><span class="n">52</span></button>
+          <button class="filter-btn active" data-filter="series" data-value=""><span>Anyone</span><span class="n">55</span></button>
           <button class="filter-btn" data-filter="series" data-value="free-tours"><span>Free walking tours</span><span class="n">10</span></button>
           <button class="filter-btn" data-filter="series" data-value="lfa"><span>London Festival of Architecture</span><span class="n">3</span></button>
           <button class="filter-btn" data-filter="series" data-value="open-city"><span>Open City tours</span><span class="n">3</span></button>
@@ -301,10 +304,103 @@
 
   <main class="posts-area">
     <div class="results-bar">
-      <div class="results-count" id="results-count">52 walks</div>
+      <div class="results-count" id="results-count">55 posts</div>
       <button class="clear-filters" id="clear-filters" hidden>Clear filters ×</button>
     </div>
     <div class="posts-list" id="posts-list">
+      <section class="group" id="stories">
+        <h2 class="group-head">Stories</h2>
+        <p class="group-note">One subject each, told in photographs.</p>
+        <div>
+      <a class="post-card has-photo" href="_posts/london-parakeets-hendrix-2027.html" data-kind="essay" data-place="london/central" data-themes="nature" data-series="" data-search="parakeets parakeet ring-necked rose-ringed psittacula krameri jimi hendrix carnaby street african queen humphrey bogart hyde park kensington gardens geographic profiling queen mary university parrot fever psittacosis urban wildlife birds london">
+        <div class="post-date"><span class="date-day">24</span><span class="date-monthyear">Dec 2026</span></div>
+        <img class="post-thumb" src="images/london-parakeets-hendrix-2027/card.jpg" alt="" loading="lazy" width="480" height="320">
+        <div class="post-body">
+          <div class="post-location-label">Hyde Park · Westminster</div>
+          <h2 class="post-title">Did Jimi Hendrix Give London <em>Its Parakeets?</em></h2>
+          <div class="post-subtitle">Scientists checked, with a method made for serial crime · Photo story</div>
+          <div class="post-excerpt">The story says Hendrix released a pair on Carnaby Street. Scientists tested it with a method made for tracking serial criminals.</div>
+          <div class="post-meta"><span class="tag">Nature &amp; gardens</span><span class="read-link">Read &rarr;</span></div>
+        </div>
+      </a>
+
+      <a class="post-card has-photo" href="_posts/kathmandu-monkey-temple-2027.html" data-kind="essay" data-place="abroad/nepal" data-themes="nature faith" data-series="" data-search="swayambhunath swayambhu monkey temple kathmandu nepal rhesus macaque monkeys sacred manjushri lice legend stupa offerings rice buddhist hindu wildlife feeding baby monkey monsoon rain">
+        <div class="post-date"><span class="date-day">24</span><span class="date-monthyear">Dec 2026</span></div>
+        <img class="post-thumb" src="images/kathmandu-monkey-temple-2027/card.jpg" alt="" loading="lazy" width="480" height="320">
+        <div class="post-body">
+          <div class="post-location-label">Swayambhunath · Kathmandu, Nepal</div>
+          <h2 class="post-title">Why Do 450 Monkeys Live on <em>a Hill for 50?</em></h2>
+          <div class="post-subtitle">Breakfast at Kathmandu&#x27;s Monkey Temple · Photo story</div>
+          <div class="post-excerpt">Kathmandu&#x27;s Monkey Temple holds about ten times more monkeys than its trees can feed. The difference is us.</div>
+          <div class="post-meta"><span class="tag">Nature &amp; gardens</span><span class="tag">Faith</span><span class="read-link">Read &rarr;</span></div>
+        </div>
+      </a>
+
+      <a class="post-card has-photo" href="_posts/lord-mayors-show-2026.html" data-kind="event" data-place="london/central" data-themes="medieval industry" data-series="" data-search="lord mayor&#x27;s show lord mayors show 2026 bronek masojada 698th lord mayor city of london square mile mansion house bank cannon street london wall cheapside st paul&#x27;s cathedral st pauls churchyard field of remembrance paul&#x27;s cross gritter sand procession parade float livery companies livery company gog and magog wicker giants basketmakers guild of young freemen coachmakers road coach horse drawn omnibus royal marines band collingwood royal navy city bridge foundation tower bridge farmers carrot harvester tractor firefighters company dennis f106 pump escape fire engine london fire brigade zunft zur meisen zurich harmonie birmensdorf thetford burrell showman&#x27;s engine queen mary steam engine dad&#x27;s army butchers boar&#x27;s head gurkha ayo gorkhali nepal himalayan monal danphe pewterers tankard inflatable china chamber of commerce lion dance household cavalry drum horse kettledrums state coach pikemen and musketeers honourable artillery company no knives better lives weapons bee street sweeper military band ceremony tradition">
+        <div class="post-date"><span class="date-day">14</span><span class="date-monthyear">Nov 2026</span></div>
+        <img class="post-thumb" src="images/lord-mayors-show-2026/26-2308696424.jpg" alt="" loading="lazy" width="480" height="320">
+        <div class="post-body">
+          <div class="post-location-label">City of London · Bank to St Paul&#x27;s, EC2–EC4</div>
+          <h2 class="post-title">Giants, Gritters &amp; <em>a Boar's Head for the Lord Mayor</em></h2>
+          <div class="post-subtitle">The Lord Mayor&#x27;s Show 2026 · Photo story</div>
+          <div class="post-excerpt">A day at the Lord Mayor&#x27;s Show, from empty streets at 8am to the sweepers behind the State Coach: wicker giants on London Wall, sand on the road for the horses, a boar&#x27;s head owed since 1343 and 131 entries passing the west front of St Paul&#x27;s.</div>
+          <div class="post-meta"><span class="tag">Medieval &amp; Tudor</span><span class="tag">Industry &amp; trade</span><span class="read-link">Read &rarr;</span></div>
+        </div>
+      </a>
+
+      <a class="post-card has-photo" href="_posts/st-james-park-pelicans-2026.html" data-kind="essay" data-place="london/central" data-themes="nature" data-series="" data-search="st james&#x27;s park pelicans pelican chicks great white pelican duck island cottage royal parks charles ii russian ambassador 1664 bird flu avian influenza hatched 2026 wildlife birds horse guards lake plastic litter autumn">
+        <div class="post-date"><span class="date-day">8</span><span class="date-monthyear">Nov 2026</span></div>
+        <img class="post-thumb" src="images/st-james-park-pelicans-2026/card.jpg" alt="" loading="lazy" width="480" height="320">
+        <div class="post-body">
+          <div class="post-location-label">St James&#x27;s Park · Westminster</div>
+          <h2 class="post-title">Why Did London's Pelicans Take <em>360 Years to Breed?</em></h2>
+          <div class="post-subtitle">Four chicks, a lockdown and a plastic bottle · Photo story</div>
+          <div class="post-excerpt">Pelicans came to St James&#x27;s Park in 1664. The first chicks hatched in May 2026, a few weeks after the birds had been shut in for bird flu.</div>
+          <div class="post-meta"><span class="tag">Nature &amp; gardens</span><span class="read-link">Read &rarr;</span></div>
+        </div>
+      </a>
+
+      <a class="post-card has-photo" href="_posts/remembrance-sunday-walk-2026.html" data-kind="essay" data-place="london/central" data-themes="war nature" data-series="" data-search="remembrance sunday 2026 8 november waterloo st john&#x27;s churchyard red fox urban fox belvedere road south bank london eye fog whitehall cenotaph veterans medals berets poppy wreath march past royal british legion elizabeth tower big ben horse guards parade king&#x27;s troop royal horse artillery field gun 13-pounder gun salute two minutes silence admiralty citadel virginia creeper st james&#x27;s park pelicans pelican chicks swans lake autumn trees bald cypress japanese maple brass kiosk mizzi studio green park plane trees raf bomber command memorial hyde park corner ride of remembrance wasps of london scooter club lambretta vespa mods rose garden boy and dolphin fountain alexander munro south carriage drive one hyde park rush of green epstein knightsbridge">
+        <div class="post-date"><span class="date-day">8</span><span class="date-monthyear">Nov 2026</span></div>
+        <img class="post-thumb" src="images/remembrance-sunday-walk-2026/1-2306859499.jpg" alt="" loading="lazy" width="480" height="320">
+        <div class="post-body">
+          <div class="post-location-label">Waterloo to Knightsbridge · Whitehall &amp; the Royal Parks</div>
+          <h2 class="post-title">A Field Gun, a Fox &amp; <em>London in Full Autumn</em></h2>
+          <div class="post-subtitle">Remembrance Sunday on foot · Photo story</div>
+          <div class="post-excerpt">Remembrance Sunday 2026 on foot, from Waterloo to Knightsbridge: a fox in a garden, veterans gathering on Whitehall in fog, the King&#x27;s Troop leaving Horse Guards, young pelicans in St James&#x27;s Park, and scooters at Hyde Park Corner.</div>
+          <div class="post-meta"><span class="tag">War &amp; conflict</span><span class="tag">Nature &amp; gardens</span><span class="read-link">Read &rarr;</span></div>
+        </div>
+      </a>
+
+      <a class="post-card has-photo" href="_posts/la-catrina-columbia-road-2026.html" data-kind="essay" data-place="london/e" data-themes="arts" data-series="" data-search="la catrina calavera garbancera day of the dead dia de muertos día de los muertos columbia road bethnal green sugar skull face paint costume josé guadalupe posada diego rivera mexico city parade spectre james bond marigolds halloween 31 october 2026">
+        <div class="post-date"><span class="date-day">31</span><span class="date-monthyear">Oct 2026</span></div>
+        <img class="post-thumb" src="images/la-catrina-columbia-road-2026/card.jpg" alt="" loading="lazy" width="480" height="320">
+        <div class="post-body">
+          <div class="post-location-label">Columbia Road · Bethnal Green</div>
+          <h2 class="post-title">The Skeleton Lady Who Began as <em>a Joke</em></h2>
+          <div class="post-subtitle">La Catrina on Columbia Road · Photo story</div>
+          <div class="post-excerpt">The face of the Day of the Dead looks ancient. She was printed in 1913, named in 1930 and dressed in 1947.</div>
+          <div class="post-meta"><span class="tag">Arts, books &amp; film</span><span class="read-link">Read &rarr;</span></div>
+        </div>
+      </a>
+
+      <a class="post-card has-photo" href="_posts/green-park-brick-lane-2026.html" data-kind="essay" data-place="london/central" data-themes="arts architecture" data-series="" data-search="31 october 2026 halloween saturday green park constitution hill memorial gates poppy wreaths pall mall st james&#x27;s motoring spectacle royal automobile club rac goggomobil lotus europa veteran car run london to brighton seven dials covent garden neal street central saint giles renzo piano sicilian avenue bloomsbury farringdon metropolitan railway st paul&#x27;s middlesex sessions house clerkenwell green st james&#x27;s church red telephone box st john street old street st luke&#x27;s parochial schools hocker street shoreditch columbia road day of the dead dia de muertos catrina sugar skull costume brick lane beigel bake salt beef beigel bagel autumn">
+        <div class="post-date"><span class="date-day">31</span><span class="date-monthyear">Oct 2026</span></div>
+        <img class="post-thumb" src="images/green-park-brick-lane-2026/1-2306310066.jpg" alt="" loading="lazy" width="480" height="320">
+        <div class="post-body">
+          <div class="post-location-label">Green Park to Brick Lane · Clerkenwell &amp; Columbia Road</div>
+          <h2 class="post-title">A Lotus, a Phone Box &amp; <em>the Day of the Dead</em></h2>
+          <div class="post-subtitle">A Saturday on foot across London · Photo story</div>
+          <div class="post-excerpt">A Saturday on foot across London, from Green Park to Brick Lane: old cars on Pall Mall, autumn sun in Clerkenwell and the Day of the Dead on Columbia Road.</div>
+          <div class="post-meta"><span class="tag">Arts, books &amp; film</span><span class="tag">Architecture</span><span class="read-link">Read &rarr;</span></div>
+        </div>
+      </a>
+        </div>
+      </section>
+      <section class="group" id="walks">
+        <h2 class="group-head">Walks</h2>
+        <p class="group-note">The archive: notes from walks, most of them guided, in London and further afield.</p>
+        <div>
       <a class="post-card has-photo" href="_posts/sevan-dilijan-2026.html" data-kind="walk" data-place="abroad/armenia" data-themes="water faith medieval" data-series="" data-search="armenia yerevan day trip hyur service lake sevan sevanavank monastery peninsula whitefish ishkhan sevan trout arpa-sevan tunnel dilijan tavush dilijan national park uwc dilijan haghartsin goshavank mkhitar gosh nor getik khachkar obsidian aragats ararat gaz volga tsaghkadzor">
         <div class="post-date"><span class="date-day">29</span><span class="date-monthyear">Nov 2026</span></div>
         <img class="post-thumb" src="images/sevan-dilijan-2026/1-2309745700.jpg" alt="" loading="lazy" width="480" height="320">
@@ -350,54 +446,6 @@
           <div class="post-subtitle">The Rothschilds’ Victorian Kitchens · Gunnersbury Park Museum · Guide not named</div>
           <div class="post-excerpt">A smoke jack that turned the roast, a cold cupboard filled with park ice, a butchery that may or may not have been built for kosher cooking, and two French chefs the family paid well enough to keep. Plus a Rothschild wedding upstairs, a family motto, and the pigeons that were real — even if the Waterloo story is not.</div>
           <div class="post-meta"><span class="tag">Food &amp; drink</span><span class="read-link">Read &rarr;</span></div>
-        </div>
-      </a>
-
-      <a class="post-card has-photo" href="_posts/lord-mayors-show-2026.html" data-kind="event" data-place="london/central" data-themes="medieval industry" data-series="" data-search="lord mayor&#x27;s show lord mayors show 2026 bronek masojada 698th lord mayor city of london square mile mansion house bank cannon street london wall cheapside st paul&#x27;s cathedral st pauls churchyard field of remembrance paul&#x27;s cross gritter sand procession parade float livery companies livery company gog and magog wicker giants basketmakers guild of young freemen coachmakers road coach horse drawn omnibus royal marines band collingwood royal navy city bridge foundation tower bridge farmers carrot harvester tractor firefighters company dennis f106 pump escape fire engine london fire brigade zunft zur meisen zurich harmonie birmensdorf thetford burrell showman&#x27;s engine queen mary steam engine dad&#x27;s army butchers boar&#x27;s head gurkha ayo gorkhali nepal himalayan monal danphe pewterers tankard inflatable china chamber of commerce lion dance household cavalry drum horse kettledrums state coach pikemen and musketeers honourable artillery company no knives better lives weapons bee street sweeper military band ceremony tradition">
-        <div class="post-date"><span class="date-day">14</span><span class="date-monthyear">Nov 2026</span></div>
-        <img class="post-thumb" src="images/lord-mayors-show-2026/26-2308696424.jpg" alt="" loading="lazy" width="480" height="320">
-        <div class="post-body">
-          <div class="post-location-label">City of London · Bank to St Paul&#x27;s, EC2–EC4</div>
-          <h2 class="post-title">Giants, Gritters &amp; <em>a Boar's Head for the Lord Mayor</em></h2>
-          <div class="post-subtitle">The Lord Mayor&#x27;s Show 2026 · Photo story</div>
-          <div class="post-excerpt">A day at the Lord Mayor&#x27;s Show, from empty streets at 8am to the sweepers behind the State Coach: wicker giants on London Wall, sand on the road for the horses, a boar&#x27;s head owed since 1343 and 131 entries passing the west front of St Paul&#x27;s.</div>
-          <div class="post-meta"><span class="tag">Medieval &amp; Tudor</span><span class="tag">Industry &amp; trade</span><span class="read-link">Read &rarr;</span></div>
-        </div>
-      </a>
-
-      <a class="post-card has-photo" href="_posts/st-james-park-pelicans-2026.html" data-kind="essay" data-place="london/central" data-themes="nature" data-series="" data-search="st james&#x27;s park pelicans pelican chicks great white pelican duck island cottage royal parks charles ii russian ambassador 1664 bird flu avian influenza hatched 2026 wildlife birds horse guards lake plastic litter autumn">
-        <div class="post-date"><span class="date-day">8</span><span class="date-monthyear">Nov 2026</span></div>
-        <img class="post-thumb" src="images/st-james-park-pelicans-2026/card.jpg" alt="" loading="lazy" width="480" height="320">
-        <div class="post-body">
-          <div class="post-location-label">St James&#x27;s Park · Westminster</div>
-          <h2 class="post-title">Why Did London's Pelicans Take <em>360 Years to Breed?</em></h2>
-          <div class="post-subtitle">Four chicks, a lockdown and a plastic bottle · Photo story</div>
-          <div class="post-excerpt">Pelicans came to St James&#x27;s Park in 1664. The first chicks hatched in May 2026, a few weeks after the birds had been shut in for bird flu.</div>
-          <div class="post-meta"><span class="tag">Nature &amp; gardens</span><span class="read-link">Read &rarr;</span></div>
-        </div>
-      </a>
-
-      <a class="post-card has-photo" href="_posts/remembrance-sunday-walk-2026.html" data-kind="essay" data-place="london/central" data-themes="war nature" data-series="" data-search="remembrance sunday 2026 8 november waterloo st john&#x27;s churchyard red fox urban fox belvedere road south bank london eye fog whitehall cenotaph veterans medals berets poppy wreath march past royal british legion elizabeth tower big ben horse guards parade king&#x27;s troop royal horse artillery field gun 13-pounder gun salute two minutes silence admiralty citadel virginia creeper st james&#x27;s park pelicans pelican chicks swans lake autumn trees bald cypress japanese maple brass kiosk mizzi studio green park plane trees raf bomber command memorial hyde park corner ride of remembrance wasps of london scooter club lambretta vespa mods rose garden boy and dolphin fountain alexander munro south carriage drive one hyde park rush of green epstein knightsbridge">
-        <div class="post-date"><span class="date-day">8</span><span class="date-monthyear">Nov 2026</span></div>
-        <img class="post-thumb" src="images/remembrance-sunday-walk-2026/1-2306859499.jpg" alt="" loading="lazy" width="480" height="320">
-        <div class="post-body">
-          <div class="post-location-label">Waterloo to Knightsbridge · Whitehall &amp; the Royal Parks</div>
-          <h2 class="post-title">A Field Gun, a Fox &amp; <em>London in Full Autumn</em></h2>
-          <div class="post-subtitle">Remembrance Sunday on foot · Photo story</div>
-          <div class="post-excerpt">Remembrance Sunday 2026 on foot, from Waterloo to Knightsbridge: a fox in a garden, veterans gathering on Whitehall in fog, the King&#x27;s Troop leaving Horse Guards, young pelicans in St James&#x27;s Park, and scooters at Hyde Park Corner.</div>
-          <div class="post-meta"><span class="tag">War &amp; conflict</span><span class="tag">Nature &amp; gardens</span><span class="read-link">Read &rarr;</span></div>
-        </div>
-      </a>
-
-      <a class="post-card has-photo" href="_posts/green-park-brick-lane-2026.html" data-kind="essay" data-place="london/central" data-themes="arts architecture" data-series="" data-search="31 october 2026 halloween saturday green park constitution hill memorial gates poppy wreaths pall mall st james&#x27;s motoring spectacle royal automobile club rac goggomobil lotus europa veteran car run london to brighton seven dials covent garden neal street central saint giles renzo piano sicilian avenue bloomsbury farringdon metropolitan railway st paul&#x27;s middlesex sessions house clerkenwell green st james&#x27;s church red telephone box st john street old street st luke&#x27;s parochial schools hocker street shoreditch columbia road day of the dead dia de muertos catrina sugar skull costume brick lane beigel bake salt beef beigel bagel autumn">
-        <div class="post-date"><span class="date-day">31</span><span class="date-monthyear">Oct 2026</span></div>
-        <img class="post-thumb" src="images/green-park-brick-lane-2026/1-2306310066.jpg" alt="" loading="lazy" width="480" height="320">
-        <div class="post-body">
-          <div class="post-location-label">Green Park to Brick Lane · Clerkenwell &amp; Columbia Road</div>
-          <h2 class="post-title">A Lotus, a Phone Box &amp; <em>the Day of the Dead</em></h2>
-          <div class="post-subtitle">A Saturday on foot across London · Photo story</div>
-          <div class="post-excerpt">A Saturday on foot across London, from Green Park to Brick Lane: old cars on Pall Mall, autumn sun in Clerkenwell and the Day of the Dead on Columbia Road.</div>
-          <div class="post-meta"><span class="tag">Arts, books &amp; film</span><span class="tag">Architecture</span><span class="read-link">Read &rarr;</span></div>
         </div>
       </a>
 
@@ -928,14 +976,16 @@
           <div class="post-meta"><span class="tag">Architecture</span><span class="tag">Faith</span><span class="read-link">Read &rarr;</span></div>
         </div>
       </a>
+        </div>
+      </section>
     </div>
-    <div class="no-results" id="no-results" hidden>No walks match. Try clearing a filter.</div>
+    <div class="no-results" id="no-results" hidden>Nothing matches. Try clearing a filter.</div>
   </main>
 
 </div>
 
 <footer>
-  <span>ON FOOT — WALKING TOUR NOTES</span> · Notes from the street, the square and the river's edge · Est. 2026
+  <span>ON FOOT</span> · Photographs and the stories behind them, found on foot · Est. 2026 · <a href="https://www.instagram.com/sergioamiti/">Instagram</a>
 </footer>
 
 <script>
@@ -961,7 +1011,8 @@
   function update() {
     let visible = 0;
     cards.forEach(c => { const ok = matches(c); c.hidden = !ok; if (ok) visible++; });
-    // live counts: how many walks each button would show, given the other filters
+    document.querySelectorAll('.group').forEach(g => { g.hidden = !g.querySelector('.post-card:not([hidden])'); });
+    // live counts: how many posts each button would show, given the other filters
     document.querySelectorAll('.filter-btn[data-filter]').forEach(btn => {
       const f = btn.dataset.filter, v = btn.dataset.value;
       const n = cards.filter(c => matches(c, f) && (f === 'place' ? placeMatches(c.dataset.place, v)
@@ -971,7 +1022,7 @@
       btn.classList.toggle('empty', n === 0 && !btn.classList.contains('active'));
     });
     document.getElementById('results-count').textContent =
-      visible === total ? `${total} walks` : `${visible} of ${total} walks`;
+      visible === total ? `${total} posts` : `${visible} of ${total} posts`;
     document.getElementById('no-results').hidden = visible > 0;
     clearBtn.hidden = !(active.kind || active.place || active.theme || active.series || searchInput.value.trim());
   }

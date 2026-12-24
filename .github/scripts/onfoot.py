@@ -6,14 +6,19 @@ import os
 import re
 
 SITE_URL = "https://gpmdyg9b4z-spec.github.io/on-foot-blog"
-SITE_NAME = "On Foot — Walking Tour Notes"
+SITE_NAME = "On Foot"
+SITE_TITLE = "On Foot — Photographs and the Stories Behind Them"
+TAGLINE = "Photographs and the stories behind them, found on foot"
+SITE_DESCRIPTION = ("Photographs by Sergio Amiti, a London-based editorial photographer, and the stories behind them, "
+                    "with an archive of notes from guided walks.")
+INSTAGRAM = "https://www.instagram.com/sergioamiti/"
 MODEL = "claude-opus-5-5"
 
 
 def nav_html(slug: str) -> str:
     """Standard top bar for a post: back to index and About."""
     return ('<nav class="home-nav"><a class="home-link" href="../index.html">On Foot</a>'
-            '<span class="home-title">Walking Tour Notes</span><span class="home-links">'
+            '<span class="home-title">Photographs and the stories behind them</span><span class="home-links">'
             '<a href="../seen-in.html">Seen in</a><a href="../about.html">About</a></span></nav>')
 
 
@@ -54,6 +59,11 @@ def finalise_post(slug: str, page: str, description: str) -> str:
         page = old_nav.sub(lambda m: nav, page, count=1)
     else:
         page = re.sub(r"(<body[^>]*>\n?)", lambda m: m.group(1) + nav + "\n", page, count=1)
+    page = re.sub(r'(<meta property="og:site_name" content=")[^"]*"', lambda m: f'{m.group(1)}{SITE_NAME}"', page, count=1)
+    page = page.replace("<span>ON FOOT — WALKING TOUR NOTES</span>", "<span>ON FOOT</span>")
+    page = page.replace("Notes from the street, the square and the river's edge", TAGLINE)
+    if INSTAGRAM not in page:
+        page = page.replace("</footer>", f'  <div class="footer-links"><a href="{INSTAGRAM}">Instagram</a></div>\n</footer>', 1)
     if 'name="description"' not in page:
         title_m = re.search(r"<title>(.*?)</title>", page, re.S)
         title = html.unescape(title_m.group(1).strip()) if title_m else slug
@@ -154,9 +164,10 @@ KINDS = {
     "self-guided": "Self-guided walks",
     "place": "Places",
     "event": "Events",
-    "essay": "Photo essays",
+    "essay": "Photo stories",
 }
 DEFAULT_KIND = "walk"
+STORY_KINDS = ("essay", "event", "place")   # listed first on the homepage; the rest are the walks archive
 
 SERIES = {
     "open-house": "Open House",

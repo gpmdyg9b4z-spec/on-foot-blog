@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light">
-<title>On Foot — Walking Tour Notes</title>
-<meta name="description" content="A personal record of guided walking tours in London and further afield — what the guide said, what was noticed, and what lingered.">
+<title>{{SITE_TITLE}}</title>
+<meta name="description" content="{{DESCRIPTION}}">
 <link rel="canonical" href="{{SITE_URL}}/">
-<link rel="alternate" type="application/rss+xml" title="On Foot — Walking Tour Notes" href="{{SITE_URL}}/feed.xml">
-<meta property="og:site_name" content="On Foot — Walking Tour Notes">
+<link rel="alternate" type="application/rss+xml" title="{{SITE_TITLE}}" href="{{SITE_URL}}/feed.xml">
+<meta property="og:site_name" content="{{SITE_NAME}}">
 <meta property="og:type" content="website">
-<meta property="og:title" content="On Foot — Walking Tour Notes">
-<meta property="og:description" content="A personal record of guided walking tours in London and further afield — what the guide said, what was noticed, and what lingered.">
+<meta property="og:title" content="{{SITE_TITLE}}">
+<meta property="og:description" content="{{DESCRIPTION}}">
 <meta property="og:url" content="{{SITE_URL}}/">
 <meta property="og:locale" content="en_GB">
 {{OG_IMAGE}}<meta name="twitter:card" content="summary_large_image">
@@ -51,7 +51,10 @@
   .fade .feature.shown, .fade .feature:focus-within { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) { .fade .feature { opacity: 1; transform: none; transition: none; } }
   @media print { .fade .feature { opacity: 1; transform: none; } }
-  .walks-head { max-width: 1200px; margin: 0 auto; padding: 1.5rem 2rem 1.2rem; font-family: 'Cormorant Garamond', serif; font-size: 2.1rem; font-weight: 300; line-height: 1.2; scroll-margin-top: 60px; }
+  .group { scroll-margin-top: 80px; margin-bottom: 4rem; }
+  .group[hidden] { display: none; }
+  .group-head { font-family: 'Cormorant Garamond', serif; font-size: 2.1rem; font-weight: 300; line-height: 1.2; }
+  .group-note { font-style: italic; color: var(--ash); margin-bottom: 1.2rem; }
 
   /* ── Layout ── */
   .page-wrap { max-width: 1200px; margin: 0 auto; border-top: 1px solid var(--rule); display: grid; grid-template-columns: 240px 1fr; min-height: calc(100vh - 60px); }
@@ -104,16 +107,17 @@
 
   footer { background: var(--ink); color: var(--meta-on-ink); text-align: center; padding: 2rem; font-family: 'Overpass Mono', monospace; font-size: 0.68rem; letter-spacing: 0.18em; }
   footer span { color: var(--gold); }
+  footer a { color: inherit; text-underline-offset: 0.2em; }
+  footer a:hover { color: var(--gold); }
 
   /* ── Mobile ── */
   @media (max-width: 720px) {
     header { padding: 0 1rem; gap: 1rem; }
-    .site-links { gap: 1rem; }
-    .site-links a { letter-spacing: 0.1em; }
+    .site-links { gap: 0.8rem; }
+    .site-links a { letter-spacing: 0.04em; }
     .features { padding: 0 0 0.5rem; }
     .feature { width: 100%; margin-bottom: 3.5rem; }
     .feature figcaption { grid-template-columns: 1fr; padding: 0.8rem 1rem 0; }
-    .walks-head { padding: 1rem 1rem 0.9rem; }
     .page-wrap { grid-template-columns: 1fr; }
     .sidebar { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--rule); padding: 0.9rem 1rem; }
     .filters > summary { display: block; cursor: pointer; font-family: 'Overpass Mono', monospace; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink); padding: 0.3rem 0; }
@@ -135,22 +139,21 @@
 
 <header>
   <div class="site-name">On <em>Foot</em></div>
-  <div class="site-tagline">Notes from the street, the square and the river's edge</div>
-  <nav class="site-links"><a href="#walks">All walks</a> <a href="seen-in.html">Seen in</a> <a href="about.html">About</a></nav>
+  <div class="site-tagline">{{TAGLINE}}</div>
+  <nav class="site-links"><a href="#stories">Stories</a> <a href="#walks">Walks</a> <a href="seen-in.html">Seen in</a> <a href="about.html">About</a></nav>
 </header>
 
 {{FEATURED}}
-<h2 class="walks-head" id="walks">All walks</h2>
 
 <div class="page-wrap">
 
   <aside class="sidebar">
     <details class="filters" id="filters" open>
-      <summary>Search &amp; filter walks</summary>
+      <summary>Search &amp; filter</summary>
 
       <div class="sidebar-section">
         <label class="sidebar-label" for="search-input">Search</label>
-        <input class="search-input" type="search" id="search-input" placeholder="Place, guide, subject…">
+        <input class="search-input" type="search" id="search-input" placeholder="Place, subject…">
       </div>
 
 {{FILTERS}}
@@ -159,19 +162,32 @@
 
   <main class="posts-area">
     <div class="results-bar">
-      <div class="results-count" id="results-count">{{COUNT}} walks</div>
+      <div class="results-count" id="results-count">{{COUNT}} posts</div>
       <button class="clear-filters" id="clear-filters" hidden>Clear filters ×</button>
     </div>
     <div class="posts-list" id="posts-list">
-{{CARDS}}
+      <section class="group" id="stories">
+        <h2 class="group-head">Stories</h2>
+        <p class="group-note">One subject each, told in photographs.</p>
+        <div>
+{{STORIES}}
+        </div>
+      </section>
+      <section class="group" id="walks">
+        <h2 class="group-head">Walks</h2>
+        <p class="group-note">The archive: notes from walks, most of them guided, in London and further afield.</p>
+        <div>
+{{WALKS}}
+        </div>
+      </section>
     </div>
-    <div class="no-results" id="no-results" hidden>No walks match. Try clearing a filter.</div>
+    <div class="no-results" id="no-results" hidden>Nothing matches. Try clearing a filter.</div>
   </main>
 
 </div>
 
 <footer>
-  <span>ON FOOT — WALKING TOUR NOTES</span> · Notes from the street, the square and the river's edge · Est. 2026
+  <span>ON FOOT</span> · {{TAGLINE}} · Est. 2026 · <a href="{{INSTAGRAM}}">Instagram</a>
 </footer>
 
 <script>
@@ -197,7 +213,8 @@
   function update() {
     let visible = 0;
     cards.forEach(c => { const ok = matches(c); c.hidden = !ok; if (ok) visible++; });
-    // live counts: how many walks each button would show, given the other filters
+    document.querySelectorAll('.group').forEach(g => { g.hidden = !g.querySelector('.post-card:not([hidden])'); });
+    // live counts: how many posts each button would show, given the other filters
     document.querySelectorAll('.filter-btn[data-filter]').forEach(btn => {
       const f = btn.dataset.filter, v = btn.dataset.value;
       const n = cards.filter(c => matches(c, f) && (f === 'place' ? placeMatches(c.dataset.place, v)
@@ -207,7 +224,7 @@
       btn.classList.toggle('empty', n === 0 && !btn.classList.contains('active'));
     });
     document.getElementById('results-count').textContent =
-      visible === total ? `${total} walks` : `${visible} of ${total} walks`;
+      visible === total ? `${total} posts` : `${visible} of ${total} posts`;
     document.getElementById('no-results').hidden = visible > 0;
     clearBtn.hidden = !(active.kind || active.place || active.theme || active.series || searchInput.value.trim());
   }

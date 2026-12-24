@@ -79,15 +79,15 @@
    "article": ""
   },
   {
-   "image": "images/seen-in/bo-kaap-houses.jpg",
-   "alt": "A row of houses painted yellow, pink, green and orange",
-   "title": "Bo-Kaap, Cape Town, South Africa",
-   "outlet": "Condé Nast Traveler",
-   "date": "2023-12-14",
-   "date_is": "seen",
-   "topic": "Places to see in South Africa",
-   "getty_id": "160015730",
-   "article": "https://www.cntraveler.com/gallery/most-beautiful-places-in-south-africa"
+   "image": "images/seen-in/philadelphia-cheesesteak.jpg",
+   "alt": "A half-eaten cheesesteak sandwich on white paper",
+   "title": "Philadelphia cheesesteak",
+   "outlet": "National Geographic",
+   "date": "2024-10-10",
+   "date_is": "published",
+   "topic": "The history of the Philly cheesesteak",
+   "getty_id": "1439464877",
+   "article": "https://www.nationalgeographic.com/travel/article/story-behind-the-philly-cheesesteak"
   },
   {
    "image": "images/seen-in/princeton-dawn.jpg",
@@ -101,15 +101,15 @@
    "article": "https://www.theatlantic.com/ideas/2026/05/princeton-ai-honor-code/687144/"
   },
   {
-   "image": "images/seen-in/philadelphia-cheesesteak.jpg",
-   "alt": "A half-eaten cheesesteak sandwich on white paper",
-   "title": "Philadelphia cheesesteak",
-   "outlet": "National Geographic",
-   "date": "2024-10-10",
-   "date_is": "published",
-   "topic": "The history of the Philly cheesesteak",
-   "getty_id": "1439464877",
-   "article": "https://www.nationalgeographic.com/travel/article/story-behind-the-philly-cheesesteak"
+   "image": "images/seen-in/bo-kaap-houses.jpg",
+   "alt": "A row of houses painted yellow, pink, green and orange",
+   "title": "Bo-Kaap, Cape Town, South Africa",
+   "outlet": "Condé Nast Traveler",
+   "date": "2023-12-14",
+   "date_is": "seen",
+   "topic": "Places to see in South Africa",
+   "getty_id": "160015730",
+   "article": "https://www.cntraveler.com/gallery/most-beautiful-places-in-south-africa"
   },
   {
    "image": "images/seen-in/vauxhall-bridge.jpg",

@@ -2,7 +2,7 @@ name: Build site
 
 # Runs on every push to main that touches posts, notes or the build files.
 # - New or changed notes in _notes/ are turned into posts by Claude.
-# - Then the homepage, filters and "More walks" links are rebuilt from the posts,
+# - Then the homepage, filters and "More from On Foot" links are rebuilt from the posts,
 #   so hand-uploaded posts are picked up too.
 # Run it manually from the Actions tab to rebuild, optionally regenerating one post.
 

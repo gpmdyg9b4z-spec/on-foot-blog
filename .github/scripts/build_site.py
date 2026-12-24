@@ -375,7 +375,7 @@ def main():
         path = f"_posts/{w['slug']}.html"
         page = open(path, encoding="utf-8").read()
         page = finalise_post(w["slug"], page, w.get("excerpt", ""))
-        page, n_photos, n_licensed = set_photo_licences(w["slug"], page, w["date"][:4])
+        page, n_photos, n_licensed = set_photo_licences(w["slug"], page, str(w.get("photo_year") or w["date"][:4]))
         photos += n_photos
         licensed += n_licensed
         block = walk_links_html(i, walks)

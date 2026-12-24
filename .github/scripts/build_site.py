@@ -24,7 +24,7 @@ from collections import Counter
 
 sys.path.insert(0, os.path.dirname(__file__))
 from make_variants import dims  # noqa: E402
-from onfoot import (DEFAULT_KIND, GETTY_LICENCE, KINDS, PHOTOGRAPHER, PLACE_GROUPS, PLACES, SERIES, SITE_DESCRIPTION,  # noqa: E402
+from onfoot import (DEFAULT_KIND, GETTY_LICENCE, INSTAGRAM, KINDS, PHOTOGRAPHER, PLACE_GROUPS, PLACES, SERIES, SITE_DESCRIPTION,  # noqa: E402
                     SITE_NAME, SITE_TITLE, SITE_URL, STORY_KINDS, TAGLINE, THEMES, finalise_post, label, read_walk_meta, set_photo_licences)
 
 TEMPLATE = ".github/templates/index.html"
@@ -347,6 +347,7 @@ def seen_in_html():
     ld = json.dumps({"@context": "https://schema.org", "@graph": objs}, ensure_ascii=False, indent=1).replace("</", "<\\/")
     page = open(SEEN_TEMPLATE, encoding="utf-8").read()
     return (page.replace("{{SITE_URL}}", SITE_URL)
+                .replace("{{INSTAGRAM}}", INSTAGRAM)
                 .replace("{{OG_IMAGE}}", f"{SITE_URL}/{e(uses[0]['image'])}")
                 .replace("{{LICENCES}}", ld)
                 .replace("{{OUTLETS}}", "\n".join(f"    <li>{e(o)}</li>" for o in outlets))
@@ -365,7 +366,7 @@ def main():
     archive = [w for w in walks if w["kind"] not in STORY_KINDS]
     index = (tpl.replace("{{SITE_URL}}", SITE_URL)
                 .replace("{{SITE_NAME}}", e(SITE_NAME)).replace("{{SITE_TITLE}}", e(SITE_TITLE))
-                .replace("{{TAGLINE}}", e(TAGLINE)).replace("{{DESCRIPTION}}", e(SITE_DESCRIPTION))
+                .replace("{{TAGLINE}}", e(TAGLINE)).replace("{{INSTAGRAM}}", INSTAGRAM).replace("{{DESCRIPTION}}", e(SITE_DESCRIPTION))
                 .replace("{{OG_IMAGE}}", og_image(walks))
                 .replace("{{FEATURED}}", featured_html(walks))
                 .replace("{{FILTERS}}", filters_html(walks))

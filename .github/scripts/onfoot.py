@@ -11,6 +11,7 @@ SITE_TITLE = "On Foot — Photographs and the Stories Behind Them"
 TAGLINE = "Photographs and the stories behind them, found on foot"
 SITE_DESCRIPTION = ("Photographs by Sergio Amiti, a London-based editorial photographer, and the stories behind them, "
                     "with an archive of notes from guided walks.")
+INSTAGRAM = "https://www.instagram.com/sergioamiti/"
 MODEL = "claude-opus-5-5"
 
 
@@ -61,6 +62,8 @@ def finalise_post(slug: str, page: str, description: str) -> str:
     page = re.sub(r'(<meta property="og:site_name" content=")[^"]*"', lambda m: f'{m.group(1)}{SITE_NAME}"', page, count=1)
     page = page.replace("<span>ON FOOT — WALKING TOUR NOTES</span>", "<span>ON FOOT</span>")
     page = page.replace("Notes from the street, the square and the river's edge", TAGLINE)
+    if INSTAGRAM not in page:
+        page = page.replace("</footer>", f'  <div class="footer-links"><a href="{INSTAGRAM}">Instagram</a></div>\n</footer>', 1)
     if 'name="description"' not in page:
         title_m = re.search(r"<title>(.*?)</title>", page, re.S)
         title = html.unescape(title_m.group(1).strip()) if title_m else slug

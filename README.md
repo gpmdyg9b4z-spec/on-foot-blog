@@ -45,7 +45,7 @@ Labels for these codes live in `.github/scripts/onfoot.py`; a new code works str
 
 **Removing a post:** GitHub Pages has no server redirects here, so replace the file in `_posts/` with a small page that forwards readers (copy `_posts/british-library-2023.html` and change the two addresses). The build leaves such pages out of the homepage, the links, the feed and the sitemap. Delete the post's folder in `images/` and its file in `_data/`, if it has one.
 
-**Instagram link:** a plain link in every footer and on the About page. The address is `INSTAGRAM` in `.github/scripts/onfoot.py`; `about.html` has its own copy.
+**Instagram link:** the last line of every footer (`site_foot()`), and on the About page. The address is `INSTAGRAM` in `.github/scripts/onfoot.py`; `about.html` has its own copy.
 
 To build locally: `python .github/scripts/build_site.py` from the repo root.
 
@@ -125,6 +125,10 @@ Put the credit before the link: `<span class="photo-credit">Sergio Amiti / Getty
 The build also writes a `photo-licences` JSON-LD block (schema.org `ImageObject`) into each post's `<head>`, so Google Images can label the photos as licensable. A photo with a `photo-licence` link gets `license`, `acquireLicensePage` (its Getty page), `creditText`, `creator` and `copyrightNotice`; one without gets creator and copyright only. Don't edit the block by hand: add the Getty link to the figure and rebuild. To check a page, paste its URL into Google's Rich Results Test (https://search.google.com/test/rich-results) and look for "Image metadata".
 
 The homepage shows the post's first photo. If `images/<slug>/card.jpg` exists (960×640), it is used instead. `make_variants.py` cuts a 600×400 copy of it for phones. Photos on the posts and the homepage ignore right-click, drag and long-press, which deters casual saving but cannot prevent screenshots.
+
+## Top bar and footer
+
+Every page has the same bar (On Foot, Seen in, About) and the same last footer line. Their HTML comes from `site_bar()` and `site_foot()` in `.github/scripts/onfoot.py` and their styles from `assets/site.css`; the build writes them into every page. Change them there, never in a page. A post's own closing notes stay in its footer, above that line.
 
 ## Homepage
 

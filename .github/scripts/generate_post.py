@@ -80,7 +80,7 @@ Rules:
 - Privacy: never name guides, volunteers, residents or other members of the public — say "the guide", "a volunteer", or give their role or organisation — and leave out personal details such as family, where they grew up, nationality, religion or career history. Named historical and public figures are fine.
 - Never mention recordings, audio, transcripts or transcription. The post is written from notes; if something was unclear, say it isn't clear in the notes.
 - Connecting prose: polished but unstuffy, as if a good magazine writer had been on the walk. Where a claim made on the walk is disputed or a popular story doesn't hold up, say so plainly.
-- The page starts with <!DOCTYPE html>, has <html lang="en-GB"> and a <title> of the form "<Headline> — <Place>". Include the same <nav class="home-nav"> bar as the template.
+- The page starts with <!DOCTYPE html>, has <html lang="en-GB"> and a <title> of the form "<Headline> — <Place>". Leave out the site-bar at the top and the site-foot line; the build adds them.
 - Output only the HTML: no commentary, no code fences.
 
 House template (a real post — copy its structure, not its content):

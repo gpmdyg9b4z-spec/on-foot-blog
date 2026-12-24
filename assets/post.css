@@ -42,32 +42,12 @@ blockquote cite { display: block; font-style: normal; font-family: 'Overpass Mon
 .practical { background: #1e1a16; color: #c4baaa; padding: 1.2rem 1.6rem; margin: 1.5rem 0; border-left: 3px solid var(--gold); font-size: 0.88rem; line-height: 1.6; }
 .practical strong { color: var(--gold); font-weight: 500; }
 .divider { text-align: center; color: var(--gold); font-size: 1.2rem; letter-spacing: 0.8em; margin: 2rem 0; }
-footer { background: var(--ink); color: var(--meta-on-ink); text-align: center; padding: 2.5rem; font-family: 'Overpass Mono', monospace; font-size: 0.72rem; line-height: 1.9; letter-spacing: 0.2em; }
-footer span { color: var(--gold); }
-footer a { color: inherit; text-underline-offset: 0.2em; }
-footer a:hover { color: var(--gold); }
-.footer-links { margin-top: 1.2rem; }
 html { color-scheme: light; background: var(--paper); }
 @media (max-width: 600px) {
   header { padding: 3rem 1.5rem 2.5rem; }
   main { padding: 1.5rem 1.2rem 4rem; }
   .key-fact { flex-direction: column; gap: 0.5rem; }
   .header-meta { gap: 1.5rem; }
-}
-
-/* ── Site navigation (standardised across all posts) ── */
-html { color-scheme: light; background: var(--paper); }
-.home-nav { background: var(--ink); padding: 0.7rem 2rem; display: flex; align-items: center; position: sticky; top: 0; z-index: 200; }
-.home-link { font-family: 'Overpass Mono', monospace; font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); text-decoration: none; display: flex; align-items: center; gap: 0.5rem; }
-.home-link:hover { color: var(--paper); }
-.home-link::before { content: '←'; font-size: 0.9rem; }
-.home-title { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; font-weight: 300; color: var(--meta-on-ink); margin-left: 1.5rem; font-style: italic; }
-.home-links { margin-left: auto; display: flex; gap: 1.5rem; }
-.home-links a { font-family: 'Overpass Mono', monospace; font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--meta-on-ink); text-decoration: none; }
-.home-links a:hover { color: var(--gold); }
-@media (max-width: 600px) {
-  .home-nav { padding: 0.7rem 1rem; }
-  .home-title { display: none; }
 }
 
 /* ── Photographs ──

@@ -16,7 +16,7 @@ set -euo pipefail
 build() {
   "${PYTHON:-python}" .github/scripts/make_variants.py
   "${PYTHON:-python}" .github/scripts/build_site.py
-  git add _posts/ _data/ images/ index.html seen-in.html sitemap.xml feed.xml robots.txt
+  git add _posts/ _data/ images/ index.html seen-in.html about.html sitemap.xml feed.xml robots.txt
 }
 
 main() {

@@ -25,7 +25,7 @@ Every post carries a small data block in its `<head>` that drives its homepage c
 </script>
 ```
 
-- `photo_year` (optional): the year the pictures were taken, for the copyright line, when it differs from `date`. A photo story made from older pictures uses its publication day as `date`, so it appears at the top of the homepage.
+- `photo_year` (optional): the year the pictures were taken, for the copyright line, when it differs from `date`. A photo story made from older pictures uses its publication day as `date`, so it appears at the top of the list.
 - `kind`: `walk` (a guided walk; the default when the field is missing), `self-guided` (a walk done from a published route, app or itinerary, with no guide), `place`, `event` or `essay` (photo essay). Drives the Kind filter on the homepage; a self-guided walk also gets a "Self-guided" tag on its card.
 - `place`: `london/central`, `london/n`, `london/nw`, `london/e`, `london/se`, `london/sw`, `london/w`, `uk/<county>` or `abroad/<country>`.
 - `themes` (1–3): `architecture`, `regeneration`, `industry`, `water`, `nature`, `faith`, `migration`, `war`, `ancient`, `medieval`, `science`, `arts`, `empire`, `activism`, `food`.
@@ -38,6 +38,8 @@ Labels for these codes live in `.github/scripts/onfoot.py`; a new code works str
 **Upload a finished post** to `_posts/` (include the data block above). On push to `main`, the Action rebuilds the homepage and walk links and commits the result. A post without a data block still appears, at the bottom, with a warning in the Action log.
 
 **Or push your notes** to `_notes/<slug>.txt`. The Action sends it to Claude, which writes the post (using the newest post as its template), the data block, and a metadata sidecar in `_data/<slug>.json` for Getty captioning; then it rebuilds the site. To regenerate a post, run the workflow manually from the **Actions** tab with its slug.
+
+**How the Action builds:** `.github/scripts/build_and_push.sh` always starts from the newest `main` and tries again if another merge gets in first, so merges close together do not lose a build.
 
 **Removing a post:** GitHub Pages has no server redirects here, so replace the file in `_posts/` with a small page that forwards readers (copy `_posts/british-library-2023.html` and change the two addresses). The build leaves such pages out of the homepage, the links, the feed and the sitemap. Delete the post's folder in `images/` and its file in `_data/`, if it has one.
 

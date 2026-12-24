@@ -46,6 +46,8 @@ def load_walks():
         if slug == "index":
             continue
         page = open(path, encoding="utf-8").read()
+        if 'http-equiv="refresh"' in page:   # a removed post: its address only redirects
+            continue
         meta = read_walk_meta(page)
         if meta is None:
             side = f"_data/{slug}.json"

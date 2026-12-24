@@ -135,7 +135,7 @@ def index_vocabulary(index_html: str):
     return locs, themes
 
 
-# ─── Vocabularies for filters ────────────────────────────────────────────────
+# ─── Vocabularies ────────────────────────────────────────────────
 # Codes are stored in each post's walk-meta block; labels are what readers see.
 # Add new codes here; an unknown code still works and is shown title-cased.
 
@@ -167,7 +167,6 @@ KINDS = {
     "essay": "Photo stories",
 }
 DEFAULT_KIND = "walk"
-STORY_KINDS = ("essay", "event", "place")   # listed first on the homepage; the rest are the walks archive
 
 SERIES = {
     "open-house": "Open House",
@@ -176,7 +175,6 @@ SERIES = {
     "free-tours": "Free walking tours",
 }
 
-PLACE_GROUPS = {"london": "London", "uk": "Rest of UK", "abroad": "Abroad"}
 PLACES = {
     "london/central": "Central", "london/n": "North", "london/nw": "North-west",
     "london/e": "East", "london/se": "South-east", "london/sw": "South-west", "london/w": "West",

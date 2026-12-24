@@ -143,6 +143,8 @@ Return ONLY a valid JSON object (no fences, no commentary) with exactly this sch
     "kind": "a kind code from the list below; use self-guided only if the notes say the walk followed a published route, app or itinerary with no guide",
     "place": "a place code from the list below; if none fits, 'london/<area>', 'uk/<county>' or 'abroad/<country>' in lowercase",
     "location_label": "string — e.g. 'SE London · Sydenham Hill Wood, SE26' or 'Sirmione · Lake Garda, Lombardy, Italy'",
+    "card_title": "string — a short title for the homepage, 2 to 5 words, true to the walk",
+    "card_place": "string — the place in a few words for the homepage, e.g. 'Hastings, East Sussex' or 'Sirmione, Italy'",
     "themes": ["1–3 theme codes from the list below — only the ones the walk is really about"],
     "series": ["series codes from the list below if the walk was part of one, else empty"],
     "subtitle": "string — '<Tour name> · <organiser>' as known; no personal names",

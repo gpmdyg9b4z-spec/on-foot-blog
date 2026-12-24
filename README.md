@@ -6,7 +6,7 @@ A photographer's site: photographs and the stories behind them, with an archive 
 
 The homepage (`index.html`) and the "More from On Foot" links at the foot of each post are **generated** from the posts by `.github/scripts/build_site.py`. Don't edit `index.html` by hand; change `.github/templates/index.html` instead.
 
-Every post carries a small data block in its `<head>` that drives its homepage card, the filters and the related-walk links:
+Every post carries a small data block in its `<head>` that drives its place on the homepage, the feed and the related links:
 
 ```html
 <script type="application/json" id="walk-meta">
@@ -15,9 +15,11 @@ Every post carries a small data block in its `<head>` that drives its homepage c
  "kind": "walk",
  "place": "uk/sussex",
  "location_label": "Hastings Old Town · East Sussex",
+ "card_title": "Nets and Tar",
+ "card_place": "Hastings, East Sussex",
  "title_html": "Nets, Tar &amp; the <em>Ghost of Dunkirk</em>",
  "subtitle": "The Stade Historic Fishing Quarter Walk · Old Hastings Preservation Society",
- "excerpt": "Two or three sentences for the homepage card and link previews.",
+ "excerpt": "Two or three sentences for the feed and link previews.",
  "themes": ["water", "industry", "war"],
  "series": [],
  "search": "lowercase keywords places people organisations"
@@ -26,7 +28,7 @@ Every post carries a small data block in its `<head>` that drives its homepage c
 ```
 
 - `photo_year` (optional): the year the pictures were taken, for the copyright line, when it differs from `date`. A photo story made from older pictures uses its publication day as `date`, so it appears at the top of the list.
-- `kind`: `walk` (a guided walk; the default when the field is missing), `self-guided` (a walk done from a published route, app or itinerary, with no guide), `place`, `event` or `essay` (photo story). Drives the Kind filter on the homepage. `essay`, `event` and `place` posts are listed first, under Stories; the rest are listed under Walks (`STORY_KINDS` in `onfoot.py`); a self-guided walk also gets a "Self-guided" tag on its card.
+- `kind`: `walk` (a guided walk; the default when the field is missing), `self-guided` (a walk done from a published route, app or itinerary, with no guide), `place`, `event` or `essay` (photo story). It is not shown on the homepage; the post itself says what it is.
 - `place`: `london/central`, `london/n`, `london/nw`, `london/e`, `london/se`, `london/sw`, `london/w`, `uk/<county>` or `abroad/<country>`.
 - `themes` (1–3): `architecture`, `regeneration`, `industry`, `water`, `nature`, `faith`, `migration`, `war`, `ancient`, `medieval`, `science`, `arts`, `empire`, `activism`, `food`.
 - `series`: `open-house`, `lfa`, `open-city`, `free-tours`, or empty.
@@ -122,11 +124,16 @@ Put the credit before the link: `<span class="photo-credit">Sergio Amiti / Getty
 
 The build also writes a `photo-licences` JSON-LD block (schema.org `ImageObject`) into each post's `<head>`, so Google Images can label the photos as licensable. A photo with a `photo-licence` link gets `license`, `acquireLicensePage` (its Getty page), `creditText`, `creator` and `copyrightNotice`; one without gets creator and copyright only. Don't edit the block by hand: add the Getty link to the figure and rebuild. To check a page, paste its URL into Google's Rich Results Test (https://search.google.com/test/rich-results) and look for "Image metadata".
 
-The homepage card shows the post's first photo. If `images/<slug>/card.jpg` exists (960×640), it is used instead, which keeps the homepage light. Photos and card thumbnails ignore right-click, drag and long-press, which deters casual saving but cannot prevent screenshots.
+The homepage shows the post's first photo. If `images/<slug>/card.jpg` exists (960×640), it is used instead. `make_variants.py` cuts a 600×400 copy of it for phones. Photos on the posts and the homepage ignore right-click, drag and long-press, which deters casual saving but cannot prevent screenshots.
 
-## Homepage photographs
+## Homepage
 
-The homepage opens with large photographs that fade in on scrolling, followed by the stories and then the walks. They are the covers of the posts named in `_data/homepage.json`, in that order. To change them, edit that list of post names; six to eight works best. Choose posts whose cover has a star or a purple label in Lightroom. The first one is also the homepage's share picture.
+One list: pictures with a short title and a place, the first one large, then plain links to every other post, by place. Readers can choose All, London or Beyond London.
+
+- `_data/homepage.json` names the posts shown as pictures, in order. Strongest first; use only posts whose cover has a star or a purple label in Lightroom. The first one is also the homepage's share picture.
+- **A new photo story must be added to that list.** A post that is not in it appears only as a link.
+- `card_title` and `card_place` in the post's data block give the short title and the place. Without them the full title and `location_label` are used.
+- London is any post whose `place` starts with `london`; everything else is Beyond London.
 
 ## Seen in
 

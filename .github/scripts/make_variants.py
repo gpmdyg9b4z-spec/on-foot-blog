@@ -5,7 +5,9 @@ For every photo in _posts/*.html (images/<slug>/<name>.jpg):
   - if it is larger than 1200px on the long edge, it is shrunk in place to 1200px,
     so the site never serves a copy big enough to be worth taking instead of licensing;
   - an 800px copy, <name>-800.jpg, is written next to it;
-  - the <img> gets srcset/sizes and its real width/height.
+  - the <img> gets srcset/sizes and its real width/height;
+  - a 600x400 homepage copy of the post's first photo, card-600-<name>.jpg, is written
+    (cut from card.jpg if the post has one). Needs Pillow.
 
 Upload whatever size you have; the Action does the rest on every push.
 Idempotent: photos already at 1200px and existing 800px copies are left alone.
@@ -56,8 +58,32 @@ def resize(src, dst, long_edge, quality):
                    capture_output=True, check=True)
 
 
+def homepage_copy(page):
+    """600x400 copy of the post's first photo for the homepage grid, named after that photo so a new cover gets a new copy."""
+    m = IMG.search(page)
+    if not (Image and m) or not (ROOT / f'{m.group(3)}.jpg').exists():
+        return 0
+    cover = ROOT / f'{m.group(3)}.jpg'
+    dst = cover.with_name(f'card-600-{cover.stem}.jpg')
+    for old in cover.parent.glob('card-600-*.jpg'):
+        if old != dst:
+            old.unlink()
+    if dst.exists():
+        return 0
+    card = cover.with_name('card.jpg')
+    with Image.open(card if card.exists() else cover) as im:
+        icc = im.info.get('icc_profile')
+        im = im.convert('RGB')
+        w, h = im.size
+        cw, ch = min(w, round(h * 1.5)), min(h, round(w / 1.5))
+        x, y = (w - cw) // 2, (h - ch) // 2
+        im = im.crop((x, y, x + cw, y + ch)).resize((600, 400), Image.LANCZOS)
+        im.save(dst, 'JPEG', quality=76, optimize=True, progressive=True, **({'icc_profile': icc} if icc else {}))
+    return 1
+
+
 def main():
-    shrunk = made = changed = 0
+    shrunk = made = changed = cards = 0
     for post in sorted((ROOT / '_posts').glob('*.html')):
         page = post.read_text(encoding='utf-8')
 
@@ -92,6 +118,7 @@ def main():
         new = IMG.sub(fix, page)
         if new != page:
             post.write_text(new, encoding='utf-8'); changed += 1
+        cards += homepage_copy(new)
     # pictures on seen-in.html (their <img> tags are written by build_site.py)
     for src in sorted((ROOT / 'images/seen-in').glob('*.jpg')):
         if src.stem.endswith(f'-{SMALL}'):
@@ -108,7 +135,7 @@ def main():
     for p in stale:
         p.unlink()
     print(f'shrunk to {MAX}px: {shrunk}; {SMALL}px copies written: {made}; '
-          f'old {MAX}px copies removed: {len(stale)}; posts updated: {changed}')
+          f'old {MAX}px copies removed: {len(stale)}; homepage copies written: {cards}; posts updated: {changed}')
 
 
 if __name__ == '__main__':

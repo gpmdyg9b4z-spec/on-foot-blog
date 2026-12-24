@@ -15,11 +15,43 @@ INSTAGRAM = "https://www.instagram.com/sergioamiti/"
 MODEL = "claude-opus-5-5"
 
 
-def nav_html(slug: str) -> str:
-    """Standard top bar for a post: back to index and About."""
-    return ('<nav class="home-nav"><a class="home-link" href="../index.html">On Foot</a>'
-            '<span class="home-title">Photographs and the stories behind them</span><span class="home-links">'
-            '<a href="../seen-in.html">Seen in</a><a href="../about.html">About</a></span></nav>')
+def site_bar(root: str = "", current: str = "") -> str:
+    """The bar at the top of every page; assets/site.css styles it. root is "../" for posts.
+    current is "home", "seen-in", "about" or "" (a post). On the homepage the name is the h1."""
+    here = lambda page: ' aria-current="page"' if page == current else ""
+    tag = "h1" if current == "home" else "div"
+    return (f'<div class="site-bar"><{tag} class="site-name"><a href="{root}index.html"{here("home")}>On <em>Foot</em></a></{tag}>'
+            f'<nav class="site-links" aria-label="Site"><a href="{root}seen-in.html"{here("seen-in")}>Seen in</a>'
+            f'<a href="{root}about.html"{here("about")}>About</a></nav></div>')
+
+
+def site_foot() -> str:
+    """The last line of every page's footer."""
+    return f'<div class="site-foot">{TAGLINE} · Est. 2026 · <a href="{INSTAGRAM}">Instagram</a></div>'
+
+
+_BAR = re.compile(r'<div class="site-bar">.*?</nav></div>', re.S)
+_FOOT = re.compile(r'<div class="site-foot">.*?</div>', re.S)
+
+
+def set_bar_and_foot(page: str, root: str = "", current: str = "") -> str:
+    """Refresh the bar and the footer line in a page that already has them."""
+    page = _BAR.sub(lambda m: site_bar(root, current), page, count=1)
+    return _FOOT.sub(lambda m: site_foot(), page, count=1)
+
+
+def post_footer(page: str) -> str:
+    """A post's footer: its own notes, then the site's line."""
+    m = re.search(r"<footer[^>]*>(.*?)</footer>", page, re.S)
+    if not m or "site-foot" in m.group(1):
+        return page
+    notes = re.sub(r'<div class="footer-links">.*?</div>', "", m.group(1), flags=re.S)
+    notes = re.sub(r"<span>\s*ON FOOT[^<]*</span>\s*(·|&middot;|—|&mdash;)?\s*", "", notes, count=1)
+    notes = re.sub(re.escape(TAGLINE) + r"\s*(·\s*Est\. 2026)?\s*", "", notes)
+    notes = re.sub(r"^(\s|<br\s*/?>)+|(\s|<br\s*/?>)+$", "", notes)
+    notes = notes[:1].upper() + notes[1:]
+    notes = f'  <div class="post-notes">\n  {notes}\n  </div>\n' if notes else ""
+    return page[:m.start()] + f"<footer>\n{notes}  {site_foot()}\n</footer>" + page[m.end():]
 
 
 def trim_description(text: str, limit: int = 170) -> str:
@@ -53,17 +85,15 @@ def finalise_post(slug: str, page: str, description: str) -> str:
     if 'href="../assets/post.css"' not in page:
         page = re.sub(r"(</title>\n?)", r'\1<link rel="stylesheet" href="../assets/post.css">\n', page, count=1)
     page = re.sub(r'<html lang="en">', '<html lang="en-GB">', page, count=1)
-    nav = nav_html(slug)
-    old_nav = re.compile(r'<(nav|div) class="home-nav">.*?</\1>', re.S)
-    if old_nav.search(page):
-        page = old_nav.sub(lambda m: nav, page, count=1)
-    else:
-        page = re.sub(r"(<body[^>]*>\n?)", lambda m: m.group(1) + nav + "\n", page, count=1)
+    if 'href="../assets/site.css"' not in page:
+        page = page.replace("</head>", '<link rel="stylesheet" href="../assets/site.css">\n</head>', 1)
+    page = re.sub(r'<(nav|div) class="home-nav">.*?</\1>\n?', "", page, flags=re.S)
+    if not _BAR.search(page):
+        page = re.sub(r"(<body[^>]*>\n?)", lambda m: m.group(1) + site_bar("../") + "\n", page, count=1)
     page = re.sub(r'(<meta property="og:site_name" content=")[^"]*"', lambda m: f'{m.group(1)}{SITE_NAME}"', page, count=1)
     page = page.replace("<span>ON FOOT — WALKING TOUR NOTES</span>", "<span>ON FOOT</span>")
     page = page.replace("Notes from the street, the square and the river's edge", TAGLINE)
-    if INSTAGRAM not in page:
-        page = page.replace("</footer>", f'  <div class="footer-links"><a href="{INSTAGRAM}">Instagram</a></div>\n</footer>', 1)
+    page = set_bar_and_foot(post_footer(page), "../")
     if 'name="description"' not in page:
         title_m = re.search(r"<title>(.*?)</title>", page, re.S)
         title = html.unescape(title_m.group(1).strip()) if title_m else slug

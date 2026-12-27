@@ -7,8 +7,8 @@ date, place, themes and card text. From those this script:
   1. writes index.html from .github/templates/index.html (pictures in the order
      of _data/homepage.json, then plain links to all other posts);
   2. writes a "More from On Foot" block (previous/next and related posts) at the foot of each post;
-  3. makes sure each post has the shared stylesheets, top bar, footer line and meta tags,
-     and refreshes the bar and footer line of about.html;
+  3. makes sure each post has the shared stylesheets, top bar, footer line, visitor counter and
+     meta tags, and refreshes the bar, footer line and counter of about.html;
   4. writes seen-in.html from _data/seen-in.json and .github/templates/seen-in.html.
 
 Run from the repo root:  python .github/scripts/build_site.py
@@ -25,8 +25,8 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 from make_variants import dims  # noqa: E402
 from onfoot import (DEFAULT_KIND, GETTY_LICENCE, PHOTOGRAPHER, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE,  # noqa: E402
-                    SITE_URL, finalise_post, read_walk_meta, set_bar_and_foot, set_photo_licences,
-                    site_bar, site_foot)
+                    SITE_URL, finalise_post, read_walk_meta, set_bar_and_foot, set_counter,
+                    set_photo_licences, site_bar, site_counter, site_foot)
 
 TEMPLATE = ".github/templates/index.html"
 HOMEPAGE = "_data/homepage.json"
@@ -305,6 +305,7 @@ def seen_in_html():
     page = open(SEEN_TEMPLATE, encoding="utf-8").read()
     return (page.replace("{{SITE_URL}}", SITE_URL)
                 .replace("{{BAR}}", site_bar(current="seen-in")).replace("{{FOOT}}", site_foot())
+                .replace("{{COUNTER}}", site_counter())
                 .replace("{{OG_IMAGE}}", f"{SITE_URL}/{e(uses[0]['image'])}")
                 .replace("{{LICENCES}}", ld)
                 .replace("{{OUTLETS}}", "\n".join(f"    <li>{e(o)}</li>" for o in outlets))
@@ -322,7 +323,7 @@ def main():
     pictures, links = homepage(walks)
     index = (tpl.replace("{{SITE_URL}}", SITE_URL)
                 .replace("{{SITE_NAME}}", e(SITE_NAME)).replace("{{SITE_TITLE}}", e(SITE_TITLE))
-                .replace("{{BAR}}", site_bar(current="home")).replace("{{FOOT}}", site_foot()).replace("{{DESCRIPTION}}", e(SITE_DESCRIPTION))
+                .replace("{{BAR}}", site_bar(current="home")).replace("{{FOOT}}", site_foot()).replace("{{COUNTER}}", site_counter()).replace("{{DESCRIPTION}}", e(SITE_DESCRIPTION))
                 .replace("{{OG_IMAGE}}", og_image(walks))
                 .replace("{{LEAD_SIZES}}", LEAD_SIZES).replace("{{CARD_SIZES}}", CARD_SIZES)
                 .replace("{{PICTURES}}", "\n".join(picture_html(w, i == 0) for i, w in enumerate(pictures)))
@@ -349,7 +350,7 @@ def main():
 
     for path, text in (("sitemap.xml", sitemap_xml(walks)), ("feed.xml", feed_xml(walks)), ("robots.txt", ROBOTS),
                        ("seen-in.html", seen_in_html()),
-                       ("about.html", set_bar_and_foot(open("about.html", encoding="utf-8").read(), current="about"))):
+                       ("about.html", set_counter(set_bar_and_foot(open("about.html", encoding="utf-8").read(), current="about")))):
         if write_if_changed(path, text):
             changed.append(path)
 

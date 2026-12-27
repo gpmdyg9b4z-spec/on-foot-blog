@@ -130,6 +130,14 @@ The homepage shows the post's first photo. If `images/<slug>/card.jpg` exists (9
 
 Every page has the same bar (On Foot, Seen in, About) and the same last footer line. Their HTML comes from `site_bar()` and `site_foot()` in `.github/scripts/onfoot.py` and their styles from `assets/site.css`; the build writes them into every page. Change them there, never in a page. A post's own closing notes stay in its footer, above that line.
 
+## Visitor counter
+
+Every page loads [GoatCounter](https://www.goatcounter.com) just before `</body>`; the figures are at https://on-foot-blog.goatcounter.com. The HTML comes from `site_counter()` in `.github/scripts/onfoot.py`, and the build writes it into every page, new posts included. Pages that only forward readers have no counter, because the page they lead to counts the visit.
+
+Clicks on links to Getty Images are counted as events by `assets/getty-clicks.js`, on every page and with nothing to add to a post. The event name is `getty/<page>/<Getty picture number>`, for example `getty/tunis-medina-2022/1469793883`.
+
+GoatCounter ignores visits to a local copy (localhost), so previews are not counted.
+
 ## Homepage
 
 One list: pictures with a short title and a place, the first one large, then plain links to every other post, by place. Readers can choose All, London or Beyond London.

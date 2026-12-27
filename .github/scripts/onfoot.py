@@ -12,6 +12,7 @@ TAGLINE = "Photographs and the stories behind them, found on foot"
 SITE_DESCRIPTION = ("Photographs by Sergio Amiti, a London-based editorial photographer, and the stories behind them, "
                     "with an archive of notes from guided walks.")
 INSTAGRAM = "https://www.instagram.com/sergioamiti/"
+GOATCOUNTER = "https://on-foot-blog.goatcounter.com/count"
 MODEL = "claude-opus-5-5"
 
 
@@ -28,6 +29,21 @@ def site_bar(root: str = "", current: str = "") -> str:
 def site_foot() -> str:
     """The last line of every page's footer."""
     return f'<div class="site-foot">{TAGLINE} · Est. 2026 · <a href="{INSTAGRAM}">Instagram</a></div>'
+
+
+def site_counter(root: str = "") -> str:
+    """The visitor counter, the last thing in every page: clicks on Getty links, then GoatCounter itself."""
+    return (f'<script src="{root}assets/getty-clicks.js" defer></script>\n'
+            f'<script data-goatcounter="{GOATCOUNTER}" async src="https://gc.zgo.at/count.js"></script>\n')
+
+
+_COUNTER = re.compile(r'<script [^>]*(?:getty-clicks\.js|data-goatcounter=)[^>]*></script>\n?')
+
+
+def set_counter(page: str, root: str = "") -> str:
+    """Write (or refresh) the visitor counter just before </body>, once."""
+    head, end, tail = _COUNTER.sub("", page).rpartition("</body>")
+    return head + site_counter(root) + end + tail if end else page
 
 
 _BAR = re.compile(r'<div class="site-bar">.*?</nav></div>', re.S)
@@ -94,6 +110,7 @@ def finalise_post(slug: str, page: str, description: str) -> str:
     page = page.replace("<span>ON FOOT — WALKING TOUR NOTES</span>", "<span>ON FOOT</span>")
     page = page.replace("Notes from the street, the square and the river's edge", TAGLINE)
     page = set_bar_and_foot(post_footer(page), "../")
+    page = set_counter(page, "../")
     if 'name="description"' not in page:
         title_m = re.search(r"<title>(.*?)</title>", page, re.S)
         title = html.unescape(title_m.group(1).strip()) if title_m else slug

@@ -26,9 +26,15 @@ def site_bar(root: str = "", current: str = "") -> str:
             f'<a href="{root}about.html"{here("about")}>About</a></nav></div>')
 
 
-def site_foot() -> str:
-    """The last line of every page's footer."""
-    return f'<div class="site-foot">{TAGLINE} · Est. 2026 · <a href="{INSTAGRAM}">Instagram</a></div>'
+def site_foot(root: str = "", current: str = "") -> str:
+    """The end of every page's footer: the site's menu, then its line. root and current as in site_bar."""
+    here = lambda page: ' aria-current="page"' if page == current else ""
+    return (f'<div class="site-foot"><nav class="foot-links" aria-label="Footer">'
+            f'<a href="{root}index.html"{here("home")}>All posts</a>'
+            f'<a href="{root}seen-in.html"{here("seen-in")}>Seen in</a>'
+            f'<a href="{root}about.html"{here("about")}>About</a>'
+            f'<a href="#top">Back to top &uarr;</a></nav>'
+            f'{TAGLINE} · Est. 2026 · <a href="{INSTAGRAM}">Instagram</a></div>')
 
 
 def site_counter(root: str = "") -> str:
@@ -53,7 +59,7 @@ _FOOT = re.compile(r'<div class="site-foot">.*?</div>', re.S)
 def set_bar_and_foot(page: str, root: str = "", current: str = "") -> str:
     """Refresh the bar and the footer line in a page that already has them."""
     page = _BAR.sub(lambda m: site_bar(root, current), page, count=1)
-    return _FOOT.sub(lambda m: site_foot(), page, count=1)
+    return _FOOT.sub(lambda m: site_foot(root, current), page, count=1)
 
 
 def post_footer(page: str) -> str:

@@ -45,6 +45,8 @@ Labels for these codes live in `.github/scripts/onfoot.py`; a new code works str
 
 **Removing a post:** GitHub Pages has no server redirects here, so replace the file in `_posts/` with a small page that forwards readers (copy `_posts/british-library-2023.html` and change the two addresses). The build leaves such pages out of the homepage, the links, the feed and the sitemap. Delete the post's folder in `images/` and its file in `_data/`, if it has one.
 
+**Footer menu:** All posts, Seen in, About and Back to top, at the foot of every page. It is written by `site_foot()` in `.github/scripts/onfoot.py`; `assets/site.css` styles it.
+
 **Instagram link:** the last line of every footer (`site_foot()`), and on the About page. The address is `INSTAGRAM` in `.github/scripts/onfoot.py`; `about.html` has its own copy.
 
 To build locally: `python .github/scripts/build_site.py` from the repo root.

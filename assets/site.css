@@ -15,6 +15,10 @@
 footer { background: #141218; color: #a39a88; text-align: center; padding: 2rem 1rem; font-family: 'EB Garamond', Georgia, serif; font-size: 0.95rem; line-height: 1.7; letter-spacing: normal; }
 footer a { color: inherit; text-decoration: underline; text-underline-offset: 0.2em; }
 footer a:hover { color: #a8832a; }
+.foot-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.6rem; margin-bottom: 0.8rem; font-size: 1.05rem; color: #ece5d6; }
+.foot-links a { padding: 0.5rem 0; text-decoration: none; border-bottom: 1.5px solid transparent; }
+.foot-links a[aria-current] { border-color: #a8832a; }
+footer a:focus-visible { outline: 2px solid #a8832a; outline-offset: 3px; }
 .post-notes { max-width: 700px; margin: 0 auto 1.4rem; padding-bottom: 1.4rem; border-bottom: 1px solid #37322c; }
 .post-notes .corrections { text-align: left; margin-top: 1.2rem; }
 .post-notes .corrections li { margin: 0.5rem 0 0.5rem 1.2rem; }
